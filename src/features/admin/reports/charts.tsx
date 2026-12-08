@@ -156,7 +156,7 @@ export interface BarDatum {
  * Barras horizontales ordenadas (una por fila: nombre, barra y cifra).
  * Mantiene el orden recibido (ranking o etapas con orden natural).
  */
-export function BarList({ data, label, format, max }: { data: BarDatum[]; label: string; format: (n: number) => string; max?: number }) {
+export function BarList({ data, label, format, max, stacked }: { data: BarDatum[]; label: string; format: (n: number) => string; max?: number; /** Nombre sobre la barra (columnas angostas). */ stacked?: boolean }) {
   const top = max ?? Math.max(0, ...data.map((d) => d.value));
   if (!data.length) return <p className="text-sm text-ink-soft">Sin datos en el período.</p>;
   return (
@@ -164,7 +164,7 @@ export function BarList({ data, label, format, max }: { data: BarDatum[]; label:
       {data.map((d) => {
         const pct = top ? (d.value / top) * 100 : 0;
         return (
-          <li key={d.key} tabIndex={0} aria-label={`${d.name}: ${format(d.value)}${d.sub ? `, ${d.sub}` : ""}`} className="group grid grid-cols-1 gap-x-3 gap-y-1 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-deep sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+          <li key={d.key} tabIndex={0} aria-label={`${d.name}: ${format(d.value)}${d.sub ? `, ${d.sub}` : ""}`} className={cn("group grid grid-cols-1 gap-x-3 gap-y-1 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-deep", !stacked && "sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]")}>
             <span className="min-w-0 text-[13px] leading-tight" aria-hidden>
               <span className="block truncate">{d.label}</span>
               {d.sub && <span className="block truncate text-[11.5px] text-ink-soft">{d.sub}</span>}

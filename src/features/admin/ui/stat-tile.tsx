@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, OctagonAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -55,7 +55,7 @@ export function StatTile({
         {deltaLabel && <span>{deltaLabel}</span>}
         {status && (
           <span className={cn("inline-flex items-center gap-1 font-medium", status.tone === "danger" ? "text-danger" : status.tone === "warning" ? "text-warning" : "text-success")}>
-            <span className="size-1.5 rounded-full bg-current" aria-hidden />
+            {status.tone === "danger" ? <OctagonAlert className="size-3.5" aria-hidden /> : status.tone === "warning" ? <AlertTriangle className="size-3.5" aria-hidden /> : <CheckCircle2 className="size-3.5" aria-hidden />}
             {status.label}
           </span>
         )}

@@ -300,7 +300,7 @@ export function QuoteView({ params }: { params: Promise<{ id: string }> }) {
         {(quote.request.comments || quote.request.preferences) && (
           <div className="mt-5 space-y-1 text-sm">
             {quote.request.comments && (
-              <p>
+              <p className="whitespace-pre-line">
                 <span className="text-ink-soft">Comentarios: </span>
                 {quote.request.comments}
               </p>

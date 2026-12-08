@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, FileText, LayoutDashboard, LayoutGrid, LogOut, MapPin, Package, Palette, Ruler, SlidersHorizontal, UserRound } from "lucide-react";
+import { Building2, CalendarDays, FileText, LayoutDashboard, LayoutGrid, LogOut, MapPin, Package, Palette, Ruler, SlidersHorizontal, UserRound } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/feedback";
@@ -143,16 +143,23 @@ export function AccountHeader() {
           {customer.kind === "empresa" && " · cuenta empresa"}
         </p>
       </div>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => {
-          signOut();
-          toast.info("Cerraste sesión", "Tus datos siguen guardados en este navegador.");
-        }}
-      >
-        <LogOut aria-hidden /> Cerrar sesión
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        {customer.companyId && (
+          <Link href="/empresas/portal" className="inline-flex h-9 items-center gap-1.5 px-2 text-sm text-olive-deep underline underline-offset-4">
+            <Building2 className="size-4" aria-hidden /> Portal empresas
+          </Link>
+        )}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            signOut();
+            toast.info("Cerraste sesión", "Tus datos siguen guardados en este navegador.");
+          }}
+        >
+          <LogOut aria-hidden /> Cerrar sesión
+        </Button>
+      </div>
     </div>
   );
 }

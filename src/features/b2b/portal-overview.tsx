@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/feedback";
 import { buttonClass } from "@/components/ui/button";
 import { ORDER_STATUS } from "@/data/vocabulary";
 import { useQuery } from "@/hooks/use-store";
+import { cn } from "@/lib/cn";
 import { formatCLP, formatDate, plural } from "@/lib/format";
 import { orderProgress } from "@/services/account";
 import { PROJECT_STATUS, companyOverview } from "@/services/b2b";
@@ -39,7 +40,7 @@ export function PortalOverview() {
       <AccountPageHeader title="Resumen" description="El estado de los proyectos, cotizaciones y pedidos de tu empresa." />
       <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-4">
         {stats.map((s, i) => (
-          <div key={s.label} className={i > 0 ? "border-line py-4 pl-4 max-sm:odd:border-l-0 sm:border-l" : "py-4 pr-4"}>
+          <div key={s.label} className={cn("border-line py-4 pr-4", i % 2 === 1 && "border-l pl-4", i === 2 && "sm:border-l sm:pl-4", i >= 2 && "max-sm:border-t")}>
             <dt className="text-[12.5px] text-ink-soft">{s.label}</dt>
             <dd className="mt-1 font-serif text-3xl text-ink tabular-nums">
               <Link href={s.href} className="hover:text-olive-deep">
@@ -84,6 +85,7 @@ export function PortalOverview() {
       <div className="mt-10 grid gap-10 xl:grid-cols-2">
         <Section
           title="Proyectos"
+          className="mt-0"
           action={
             <Link href="/empresas/portal/proyectos" className="text-[13px] text-olive-deep underline underline-offset-4">
               Ver todos
@@ -113,6 +115,7 @@ export function PortalOverview() {
 
         <Section
           title="Pedidos recientes"
+          className="mt-0"
           action={
             <Link href="/empresas/portal/pedidos" className="text-[13px] text-olive-deep underline underline-offset-4">
               Ver todos

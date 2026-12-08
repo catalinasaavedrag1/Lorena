@@ -163,8 +163,7 @@ function createPendingCompany(input: CompanyRequestInput): Company {
 }
 
 /** Convierte espacios y cantidades en ítems de la solicitud. */
-export function companyRequestItems(db: Db, input: Pick<CompanyRequestInput, "rooms" | "fabricIds" | "photos">): QuoteRequestItem[] {
-  const fabrics = input.fabricIds.map((id) => db.fabrics.find((f) => f.id === id)?.name).filter(Boolean).join(", ");
+export function companyRequestItems(input: Pick<CompanyRequestInput, "rooms" | "photos">): QuoteRequestItem[] {
   return input.rooms.map((r, i) => {
     const need = PROJECT_NEEDS.find((n) => n.value === r.need)!;
     return {
@@ -177,7 +176,6 @@ export function companyRequestItems(db: Db, input: Pick<CompanyRequestInput, "ro
         { label: "Necesidad", value: need.label },
         { label: "Cantidad", value: String(r.quantity) },
         ...(r.notes?.trim() ? [{ label: "Detalle", value: r.notes.trim() }] : []),
-        ...(fabrics ? [{ label: "Telas de interés", value: fabrics }] : []),
       ],
       photos: i === 0 ? input.photos : [],
     };
@@ -231,7 +229,7 @@ export async function submitCompanyRequest(input: CompanyRequestInput) {
   const quote = await createQuoteRequest({
     kind: "empresa",
     channel: "empresas",
-    items: companyRequestItems(db, input),
+    items: companyRequestItems(input),
     contact,
     comments: lines.join("\n"),
     preferences: input.fabricIds.length ? `Telas de interés: ${input.fabricIds.map((id) => db.fabrics.find((f) => f.id === id)?.name).filter(Boolean).join(", ")}` : undefined,

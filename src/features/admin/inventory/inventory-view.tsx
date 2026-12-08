@@ -18,6 +18,13 @@ import { inventoryMovements } from "@/services/admin/inventory";
 import { AdminPage, DataTable, type DataColumn, type DataFilter, StatTile, StatusBadge } from "@/features/admin/ui";
 import { FabricStockSheet, ProductStockDialog, ReleaseReservationDialog } from "./inventory-dialogs";
 
+/** Disponibilidad de telas expresada en metros (no "unidades"). */
+const FABRIC_AVAILABILITY = {
+  ...AVAILABILITY,
+  low_stock: { label: "Bajo reorden", tone: "warning" as const },
+  out_of_stock: { label: "Sin metros disponibles", tone: "danger" as const },
+};
+
 const TABS = ["productos", "telas", "reservas", "alertas", "movimientos"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -154,7 +161,7 @@ function FabricsTab({ onManage }: { onManage: (t: { fabricId: string; variantId:
     { id: "reservado", header: "Reservado (m)", align: "right", cell: (r) => (r.stock.reserved ? formatMeters(r.stock.reserved) : <span className="text-ink-faint">—</span>), sortValue: (r) => r.stock.reserved },
     { id: "disponible", header: "Disponible (m)", align: "right", cell: (r) => <span className="font-medium">{formatMeters(r.stock.available)}</span>, sortValue: (r) => r.stock.available },
     { id: "reorden", header: "Reorden (m)", align: "right", cell: (r) => formatMeters(r.fabric.reorderPointM), sortValue: (r) => r.fabric.reorderPointM, hideOnMobile: true },
-    { id: "estado", header: "Estado", cell: (r) => <StatusBadge map={AVAILABILITY} value={r.availability} />, sortValue: (r) => r.availability },
+    { id: "estado", header: "Estado", cell: (r) => <StatusBadge map={FABRIC_AVAILABILITY} value={r.availability} />, sortValue: (r) => r.availability },
     {
       id: "acciones",
       header: "Acciones",
@@ -168,7 +175,7 @@ function FabricsTab({ onManage }: { onManage: (t: { fabricId: string; variantId:
     },
   ];
   const filters: DataFilter<FabricRow>[] = [
-    { id: "estado", label: "Estado", options: (["in_stock", "low_stock", "out_of_stock", "on_request"] as const).map((a) => ({ value: a, label: AVAILABILITY[a].label })), predicate: (r, v) => r.availability === v },
+    { id: "estado", label: "Estado", options: (["in_stock", "low_stock", "out_of_stock", "on_request"] as const).map((a) => ({ value: a, label: FABRIC_AVAILABILITY[a].label })), predicate: (r, v) => r.availability === v },
     { id: "reservas", label: "Reservas", options: [{ value: "si", label: "Con reservas" }, { value: "retazos", label: "Con retazos" }], predicate: (r, v) => (v === "si" ? r.stock.reserved > 0 : r.stock.remnants > 0) },
   ];
   return (

@@ -59,6 +59,8 @@ export interface DataTableProps<T> {
   pageSize?: number;
   /** Convierte cada fila en enlace (la columna principal lleva el `<Link>`). */
   rowHref?: (row: T) => string;
+  /** Alternativa a `rowHref`: abre la fila con una acción (p. ej. un diálogo). La columna principal lleva un botón. */
+  onRowOpen?: (row: T) => void;
   /** Habilita casillas de selección. */
   selectable?: boolean;
   /** Acciones sobre la selección (recibe ids y una función para limpiarla). */
@@ -147,6 +149,7 @@ export function DataTable<T>({
   initialSort = null,
   pageSize = 25,
   rowHref,
+  onRowOpen,
   selectable,
   bulkActions,
   empty,
@@ -201,10 +204,11 @@ export function DataTable<T>({
     });
 
   const onRowClick = (e: MouseEvent<HTMLElement>, row: T) => {
-    if (!rowHref) return;
+    if (!rowHref && !onRowOpen) return;
     if ((e.target as HTMLElement).closest(INTERACTIVE)) return;
     if (window.getSelection()?.toString()) return;
-    router.push(rowHref(row));
+    if (rowHref) router.push(rowHref(row));
+    else onRowOpen?.(row);
   };
 
   const hasRows = rows.length > 0;
@@ -214,6 +218,10 @@ export function DataTable<T>({
       <Link href={rowHref(row)} className="font-medium text-ink hover:underline hover:underline-offset-4">
         {primary.cell(row)}
       </Link>
+    ) : onRowOpen ? (
+      <button type="button" onClick={() => onRowOpen(row)} className="cursor-pointer text-left font-medium text-ink hover:underline hover:underline-offset-4">
+        {primary.cell(row)}
+      </button>
     ) : (
       primary.cell(row)
     );
@@ -341,7 +349,7 @@ export function DataTable<T>({
                     <tr
                       key={id}
                       onClick={(e) => onRowClick(e, row)}
-                      className={cn("border-b border-line last:border-b-0", rowHref && "cursor-pointer hover:bg-white", selected.has(id) && "bg-olive-soft/30", rowClassName?.(row))}
+                      className={cn("border-b border-line last:border-b-0", (rowHref || onRowOpen) && "cursor-pointer hover:bg-white", selected.has(id) && "bg-olive-soft/30", rowClassName?.(row))}
                     >
                       {selectable && (
                         <td className="w-9 px-3 py-2 align-middle">
@@ -366,7 +374,7 @@ export function DataTable<T>({
               const id = getRowId(row);
               const rest = columns.filter((c) => c !== primary && !c.hideOnMobile);
               return (
-                <li key={id} onClick={(e) => onRowClick(e, row)} className={cn("flex gap-3 px-3 py-2.5", rowHref && "cursor-pointer active:bg-white", selected.has(id) && "bg-olive-soft/30")}>
+                <li key={id} onClick={(e) => onRowClick(e, row)} className={cn("flex gap-3 px-3 py-2.5", (rowHref || onRowOpen) && "cursor-pointer active:bg-white", selected.has(id) && "bg-olive-soft/30")}>
                   {selectable && (
                     <div className="pt-0.5">
                       <RowCheckbox checked={selected.has(id)} onChange={(on) => toggle(id, on)} label={`Seleccionar fila ${id}`} />

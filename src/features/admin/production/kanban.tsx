@@ -11,7 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { WORK_KIND_LABELS } from "@/data/vocabulary";
 import { useDb } from "@/hooks/use-store";
 import { cn } from "@/lib/cn";
-import { formatDate } from "@/lib/format";
+import { formatDay } from "../agenda/dates";
 import { kanbanColumns } from "@/services/production";
 import { staffName, useActingStaff } from "./staff";
 import { customerName, isLateOn, moveToStage, neighborStages } from "./work-helpers";
@@ -120,7 +120,7 @@ function KanbanCard({ wo, today, dragging, onDragStart, onDragEnd, onMove }: { w
           <p className={cn("mt-1 flex items-center gap-1 text-[12px]", late ? "font-medium text-danger" : "text-ink-soft")}>
             {late && <AlertTriangle className="size-3.5" aria-hidden />}
             {late ? "Atrasada · " : "Entrega "}
-            {formatDate(wo.dueDate)}
+            {formatDay(wo.dueDate)}
           </p>
           <p className="truncate text-[12px] text-ink-faint">{staffName(db, wo.assigneeId)}</p>
         </div>

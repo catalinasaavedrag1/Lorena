@@ -13,6 +13,8 @@ export interface ConfiguratorDraft {
   configurationId?: string;
   /** Ítem activo (configuradores multi-ítem). */
   activeItem?: number;
+  /** Datos propios de cada asistente (p. ej. comentarios y fechas en tapicería). */
+  extra?: Record<string, unknown>;
   savedAt: string;
 }
 

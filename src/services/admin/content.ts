@@ -6,7 +6,7 @@
 import type { Article, BeforeAfterProject, ContentBlock, ContentState, FaqEntry, HelpPage, NavItem } from "@/domain";
 import { simulateLatency } from "@/lib/delay";
 import { uid } from "@/lib/ids";
-import { updateDb } from "@/store/db-store";
+import { getDb, updateDb } from "@/store/db-store";
 import type { MutationResult } from "./catalog";
 
 const fail = <T>(error: string): MutationResult<T> => ({ ok: false, error });
@@ -57,14 +57,21 @@ export function setNavigation(items: NavItem[]): MutationResult<true> {
 
 // ——— Artículos y guías
 
+/** Crea o actualiza un artículo/guía (upsert por id). Recalcula el tiempo de lectura. */
 export async function saveArticle(article: Article): Promise<MutationResult<Article>> {
   await simulateLatency("fast");
   if (!article.title.trim()) return fail("El título es obligatorio.");
   if (!article.excerpt.trim()) return fail("El extracto es obligatorio.");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug)) return fail("El slug sólo admite minúsculas, números y guiones.");
+  if (getDb().content.articles.some((a) => a.slug === article.slug && a.id !== article.id)) return fail(`Ya existe un artículo con el slug "${article.slug}".`);
   const words = article.body.map((b) => ("text" in b ? b.text : "items" in b ? b.items.join(" ") : "caption" in b ? b.caption : "")).join(" ").split(/\s+/).filter(Boolean).length;
   const next: Article = { ...article, readingMinutes: Math.max(1, Math.round(words / 200)) };
-  patchContent((c) => ({ articles: c.articles.map((a) => (a.id === next.id ? next : a)) }));
+  patchContent((c) => ({ articles: c.articles.some((a) => a.id === next.id) ? c.articles.map((a) => (a.id === next.id ? next : a)) : [next, ...c.articles] }));
   return { ok: true, value: next };
+}
+
+export function deleteArticle(id: string) {
+  patchContent((c) => ({ articles: c.articles.filter((a) => a.id !== id) }));
 }
 
 export function setArticleActive(id: string, active: boolean) {

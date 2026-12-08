@@ -62,6 +62,7 @@ export function CalendarGrid({
   today,
   renderDay,
   dayNote,
+  canAct,
   onDayAction,
   dayActionLabel,
   label,
@@ -72,6 +73,8 @@ export function CalendarGrid({
   renderDay: (day: string, compact: boolean) => ReactNode[];
   /** Texto bajo el número de día (p. ej. "Cerrado"). */
   dayNote?: (day: string) => string | undefined;
+  /** Si devuelve false se oculta la acción del día (p. ej. domingo cerrado). */
+  canAct?: (day: string) => boolean;
   onDayAction?: (day: string) => void;
   dayActionLabel?: (day: string) => string;
   label: string;
@@ -91,7 +94,7 @@ export function CalendarGrid({
                   {WEEKDAYS_SHORT[i]} {dayNumber(day)}
                   {day === today && <span className="sr-only"> (hoy)</span>}
                 </p>
-                {onDayAction && !note && (
+                {onDayAction && (canAct?.(day) ?? true) && (
                   <button type="button" onClick={() => onDayAction(day)} className="cursor-pointer rounded-xs px-1 text-[12px] text-olive-deep hover:bg-linen" aria-label={dayActionLabel?.(day) ?? `Agregar el ${shortDayLabel(day)}`}>
                     +
                   </button>
@@ -134,7 +137,7 @@ export function CalendarGrid({
                         {dayNumber(day)}
                         {day === today && <span className="sr-only"> (hoy)</span>}
                       </span>
-                      {onDayAction && inMonth && !note && (
+                      {onDayAction && inMonth && (canAct?.(day) ?? true) && (
                         <button type="button" onClick={() => onDayAction(day)} className="cursor-pointer rounded-xs px-1 text-[12px] text-olive-deep hover:bg-linen" aria-label={dayActionLabel?.(day) ?? `Agregar el ${shortDayLabel(day)}`}>
                           +
                         </button>

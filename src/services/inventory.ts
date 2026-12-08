@@ -69,6 +69,9 @@ export function productVariantAvailability(product: Product, variant: ProductVar
 }
 
 export function productAvailability(product: Product): Availability {
+  // Servicios y confecciones sin variantes no dependen de stock.
+  if (!product.variants.length && product.commerceMode === "service") return "on_request";
+  if (!product.variants.length && product.commerceMode === "made_to_measure") return "made_to_order";
   const states = product.variants.map((v) => productVariantAvailability(product, v));
   for (const s of ["in_stock", "low_stock", "made_to_order", "on_request"] as const) if (states.includes(s)) return s;
   return "out_of_stock";

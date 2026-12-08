@@ -428,7 +428,7 @@ export function ConfiguratorEngine({ schema, init, onRestart }: { schema: Config
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-12 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,32rem)]">
         {/* Vista previa */}
         <aside aria-label="Vista previa y precio" className="lg:sticky lg:top-[10.5rem] lg:self-start">
-          <ConfiguratorPreview schema={schema} values={effective} className="mx-auto max-w-md lg:max-w-none" svgClassName="lg:max-h-[44vh]" />
+          <ConfiguratorPreview schema={schema} values={effective} className="mx-auto max-w-md lg:max-w-none" svgClassName="max-h-[40vh] lg:max-h-[44vh]" />
           <div className="mt-5 hidden space-y-4 lg:block">
             <PriceHeadline price={price} />
             {price.warnings.length > 0 && (

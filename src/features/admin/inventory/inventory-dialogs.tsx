@@ -156,6 +156,11 @@ function FabricStockPanel({ fabricId, variantId }: { fabricId: string; variantId
           <dd className="text-[15px] font-medium tabular-nums">{formatMeters(stock.available)}</dd>
         </div>
       </dl>
+      {stock.reserved > stock.total && (
+        <Notice tone="warning" title="Reservas sobre el stock físico">
+          Faltan {formatMeters(Math.round((stock.reserved - stock.total) * 10) / 10)} para cubrir las reservas. Ingresa un rollo o revisa las reservas.
+        </Notice>
+      )}
       <p className="text-[12.5px] text-ink-soft">
         Disponible = metros en rollos y retazos − metros reservados. Punto de reorden: {formatMeters(fabric.reorderPointM)}. Ancho de rollo: {fabric.rollWidthCm} cm.
       </p>

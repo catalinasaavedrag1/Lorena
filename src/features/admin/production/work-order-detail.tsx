@@ -21,7 +21,7 @@ import { addProgress, addTask, removeTask, stagesFor, toggleQuality, toggleTask,
 import { releaseReservation, reserveFabric } from "@/services/admin/inventory";
 import { AdminPage, KeyValueList, Panel, StatusBadge } from "@/features/admin/ui";
 import { AppointmentDialog } from "../agenda/appointment-form";
-import { useTodayIso } from "../agenda/dates";
+import { formatDay, useTodayIso } from "../agenda/dates";
 import { NumInput } from "../quotes/fields";
 import { StaffSelect, staffName, useActingStaff } from "./staff";
 import { customerName, isLateOn, moveToStage, neighborStages } from "./work-helpers";
@@ -319,7 +319,7 @@ function TasksPanel({ wo, today }: { wo: WorkOrder; today: string | null }) {
                     label={<span className={cn(t.done && "text-ink-soft line-through")}>{t.title}</span>}
                     description={
                       <span className={cn(overdue && "text-danger")}>
-                        {TASK_KIND_LABELS[t.kind]} · {formatDate(t.date)} · {t.hours} h · {staffName(db, t.assigneeId)}
+                        {TASK_KIND_LABELS[t.kind]} · {formatDay(t.date)} · {t.hours} h · {staffName(db, t.assigneeId)}
                         {overdue && " · vencida"}
                       </span>
                     }
@@ -452,7 +452,7 @@ function LogisticsPanel({ wo, today }: { wo: WorkOrder; today: string | null }) 
         {appointments.map((a) => (
           <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
             <span>
-              <span className="font-medium">{APPOINTMENT_KIND[a.kind].label}</span> · {formatDate(a.date)}, {a.slot} · {staffName(db, a.assigneeId)}
+              <span className="font-medium">{APPOINTMENT_KIND[a.kind].label}</span> · {formatDay(a.date)}, {a.slot} · {staffName(db, a.assigneeId)}
             </span>
             <StatusBadge map={APPOINTMENT_STATUS} value={a.status} />
           </li>
@@ -551,10 +551,10 @@ function AssignmentPanel({ wo }: { wo: WorkOrder }) {
             onChange={(e) => {
               if (!e.target.value) return;
               updateWorkOrder(wo.id, { dueDate: e.target.value });
-              toast({ title: "Fecha comprometida actualizada", description: formatDate(e.target.value) });
+              toast({ title: "Fecha comprometida actualizada", description: formatDay(e.target.value) });
             }}
           />
-          <p className="mt-1 text-[12px] text-ink-soft">Inicio: {formatDate(wo.startDate)}</p>
+          <p className="mt-1 text-[12px] text-ink-soft">Inicio: {formatDay(wo.startDate)}</p>
         </div>
         <div>
           <p className="mb-1.5 text-[13px] font-medium">Prioridad</p>

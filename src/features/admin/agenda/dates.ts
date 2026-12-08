@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { addDays, isoDay, startOfMonth, startOfWeek } from "@/lib/dates";
+import { formatDate } from "@/lib/format";
 
 /**
  * "Hoy" del navegador, leído después de la hidratación.
@@ -69,3 +70,6 @@ export function shortDayLabel(day: string) {
 
 /** Diferencia en días entre dos fechas YYYY-MM-DD (b − a). */
 export const dayDiff = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
+
+/** Formatea una fecha `YYYY-MM-DD` sin desplazarla por la zona horaria (a mediodía UTC). */
+export const formatDay = (day: string | undefined | null) => formatDate(day ? `${day.slice(0, 10)}T12:00:00Z` : day);

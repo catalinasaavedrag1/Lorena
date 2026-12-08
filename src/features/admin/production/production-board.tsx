@@ -11,11 +11,10 @@ import { Checkbox } from "@/components/ui/choice";
 import { WORK_KIND_LABELS } from "@/data/vocabulary";
 import { useDb } from "@/hooks/use-store";
 import { cn } from "@/lib/cn";
-import { formatDate } from "@/lib/format";
 import { isFinished, stageLabel, tasksBetween, workProgress } from "@/services/production";
 import { AdminPage, DataTable, type DataColumn, type DataFilter, SelectFilter, StatTile } from "@/features/admin/ui";
 import { CalendarGrid, CalendarToolbar, calendarRange, type CalendarView } from "../agenda/calendar";
-import { shiftDay, useTodayIso } from "../agenda/dates";
+import { formatDay, shiftDay, useTodayIso } from "../agenda/dates";
 import { ProductionKanban } from "./kanban";
 import { staffName } from "./staff";
 import { customerName, isLateOn } from "./work-helpers";
@@ -132,7 +131,7 @@ function WorkOrderList({ today }: { today: string | null }) {
       header: "Entrega",
       cell: (r) => (
         <span className={cn("whitespace-nowrap", r.late && "font-medium text-danger")}>
-          {formatDate(r.wo.dueDate)}
+          {formatDay(r.wo.dueDate)}
           {r.late && " · atrasada"}
         </span>
       ),

@@ -83,8 +83,8 @@ function ProductDetail({ product }: { product: Product }) {
     ["Gramaje", facts.weightGsm ? `${facts.weightGsm} g/m²` : undefined],
     ["Antimanchas", facts.stainResistant ? "Sí" : undefined],
     ["Apto para mascotas", facts.petFriendly ? "Sí" : undefined],
-    ["Medidas", state.variant.dimensions],
-    ["SKU", state.variant.sku],
+    ["Medidas", state.variant?.dimensions],
+    ["SKU", state.variant?.sku],
   ];
 
   return (
@@ -100,7 +100,7 @@ function ProductDetail({ product }: { product: Product }) {
             <h1 className="text-title">{product.name}</h1>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{product.shortDescription}</p>
             <div className="mt-6">
-              <PurchasePanel product={product} state={state} boardSlot={<ProductBoardSlot product={product} variantId={state.variant.id} />} />
+              <PurchasePanel product={product} state={state} boardSlot={<ProductBoardSlot product={product} variantId={state.variant?.id} />} />
             </div>
             <Accordion
               className="mt-8 border-t border-line"

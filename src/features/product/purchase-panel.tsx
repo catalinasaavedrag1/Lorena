@@ -17,15 +17,16 @@ import { addProductToCart, addSampleToCart } from "@/services/cart";
 import { attributeValue, configuratorPath, displayPrice, findVariant, productFabric, productVariantAvailability, productVisual } from "@/services/catalog";
 
 export interface PurchaseState {
-  variant: ProductVariant;
+  /** Los servicios y las confecciones a medida no tienen variantes. */
+  variant: ProductVariant | undefined;
   setVariant: (v: ProductVariant) => void;
 }
 
 /** Selección de variante compartida entre la galería y el panel. */
 export function useVariantSelection(product: Product, initialVariantId?: string | null): PurchaseState {
-  const initial = product.variants.find((v) => v.id === initialVariantId) ?? product.variants[0]!;
-  const [variantId, setVariantId] = useState(initial.id);
-  const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0]!;
+  const initial = product.variants.find((v) => v.id === initialVariantId) ?? product.variants[0];
+  const [variantId, setVariantId] = useState(initial?.id);
+  const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0];
   return { variant, setVariant: (v) => setVariantId(v.id) };
 }
 
@@ -49,17 +50,18 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
     [db, product, fabric],
   );
   const sizes = useMemo(() => [...new Set(product.variants.map((v) => v.sizeId).filter(Boolean))].map((id) => ({ sizeId: id!, label: attributeValue(db, id)?.label ?? id! })), [db, product]);
-  const colorLabel = colors.find((c) => c.colorId === variant.colorId)?.label;
-  const availability = productVariantAvailability(product, variant);
+  const colorLabel = colors.find((c) => c.colorId === variant?.colorId)?.label;
+  const availability = variant ? productVariantAvailability(product, variant) : product.commerceMode === "service" ? "on_request" : "made_to_order";
   const base = displayPrice(product);
-  const isDirect = product.commerceMode === "direct";
+  const isDirect = product.commerceMode === "direct" && !!variant;
   const isQuote = product.commerceMode === "service" || product.priceMode === "quote";
   const configHref = product.configuratorId ? `${configuratorPath(db, product.configuratorId)}${product.configuratorId === "tapiceria" ? "" : `?producto=${product.id}`}` : "/a-medida";
-  const fabricVariant = fabric?.variants.find((v) => v.colorId === variant.colorId) ?? fabric?.variants[0];
+  const fabricVariant = fabric?.variants.find((v) => v.colorId === variant?.colorId) ?? fabric?.variants[0];
   const stockNote =
-    availability === "low_stock" ? `Quedan ${variant.stock} unidades` : availability === "out_of_stock" ? "Sin stock en esta variante" : availability === "made_to_order" ? `Se fabrica bajo pedido · ${formatDays(product.leadTime)}` : null;
+    availability === "low_stock" ? `Quedan ${variant?.stock} unidades` : availability === "out_of_stock" ? "Sin stock en esta variante" : availability === "made_to_order" ? `Se fabrica bajo pedido · ${formatDays(product.leadTime)}` : null;
 
   const add = () => {
+    if (!variant) return;
     const ok = notifyCart(addProductToCart(product.id, variant.id, qty));
     if (ok) onDone?.();
   };
@@ -67,7 +69,7 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
   return (
     <div className={cn("flex flex-col", compact ? "gap-5" : "gap-6")}>
       <div>
-        {isDirect ? (
+        {isDirect && variant ? (
           <Price size="lg" amount={variant.price} compareAt={variant.compareAtPrice} />
         ) : (
           <div>
@@ -85,15 +87,15 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
           </legend>
           <div className="flex flex-wrap gap-1">
             {colors.map((c) => {
-              const v = findVariant(product, c.colorId, variant.sizeId);
+              const v = findVariant(product, c.colorId, variant?.sizeId);
               const out = !!v && productVariantAvailability(product, v) === "out_of_stock";
-              return <Swatch key={c.colorId} size="lg" hex={c.visual.hex} accentHex={c.visual.accentHex} label={`${c.label}${out ? " (sin stock)" : ""}`} selected={c.colorId === variant.colorId} unavailable={out} onClick={() => v && setVariant(v)} />;
+              return <Swatch key={c.colorId} size="lg" hex={c.visual.hex} accentHex={c.visual.accentHex} label={`${c.label}${out ? " (sin stock)" : ""}`} selected={c.colorId === variant?.colorId} unavailable={out} onClick={() => v && setVariant(v)} />;
             })}
           </div>
         </fieldset>
       )}
 
-      {sizes.length > 0 && (
+      {sizes.length > 0 && variant && (
         <fieldset>
           <legend className="mb-2 flex w-full items-center justify-between text-sm">
             <span>
@@ -128,7 +130,7 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
         </fieldset>
       )}
 
-      {isDirect && (
+      {isDirect && variant && (
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-sm" aria-live="polite">
             <Badge tone={AVAILABILITY[availability].tone} dot>
@@ -186,17 +188,26 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
 
       {!compact && (
         <ul className="space-y-2 border-t border-line pt-4 text-sm text-ink-soft">
-          <li className="flex gap-2.5">
-            <Truck className="size-4 shrink-0 text-olive" aria-hidden />
-            Despacho sin costo sobre {formatCLP(db.settings.shipping.freeThreshold)} en zonas seleccionadas. Calcula el costo en el checkout.
-          </li>
-          <li className="flex gap-2.5">
-            <Store className="size-4 shrink-0 text-olive" aria-hidden />
-            Retiro sin costo en {db.settings.shipping.pickupAddress}.
-          </li>
+          {product.commerceMode === "service" ? (
+            <li className="flex gap-2.5">
+              <Truck className="size-4 shrink-0 text-olive" aria-hidden />
+              El retiro y la entrega del mueble se coordinan y detallan en el presupuesto.
+            </li>
+          ) : (
+            <>
+              <li className="flex gap-2.5">
+                <Truck className="size-4 shrink-0 text-olive" aria-hidden />
+                Despacho sin costo sobre {formatCLP(db.settings.shipping.freeThreshold)} en zonas seleccionadas. Calcula el costo en el checkout.
+              </li>
+              <li className="flex gap-2.5">
+                <Store className="size-4 shrink-0 text-olive" aria-hidden />
+                Retiro sin costo en {db.settings.shipping.pickupAddress}.
+              </li>
+            </>
+          )}
           <li className="flex gap-2.5">
             <CalendarClock className="size-4 shrink-0 text-olive" aria-hidden />
-            Plazo estimado: {formatDays(product.leadTime)}{isDirect ? " para productos en stock" : " de confección más despacho"}.
+            Plazo estimado: {formatDays(product.leadTime)}{isDirect ? " para productos en stock" : product.commerceMode === "service" ? " de taller desde la aprobación" : " de confección más despacho"}.
           </li>
         </ul>
       )}

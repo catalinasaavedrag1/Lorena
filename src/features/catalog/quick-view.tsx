@@ -27,7 +27,7 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
         <div className="mt-5">
           <PurchasePanel product={product} state={state} compact onDone={onClose} />
         </div>
-        <Link href={`/producto/${product.slug}?variante=${state.variant.id}`} onClick={onClose} className="mt-5 inline-block text-sm font-medium underline underline-offset-4">
+        <Link href={`/producto/${product.slug}${state.variant ? `?variante=${state.variant.id}` : ""}`} onClick={onClose} className="mt-5 inline-block text-sm font-medium underline underline-offset-4">
           Ver ficha completa
         </Link>
       </div>

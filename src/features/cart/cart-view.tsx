@@ -35,6 +35,33 @@ export function CartView() {
 
   if (!hydrated) return <PageSkeleton />;
 
+  const savedSection = saved.length > 0 && (
+    <section className="mt-12" aria-labelledby="h-guardados">
+      <h2 id="h-guardados" className="text-heading mb-2">
+        Guardados para después ({saved.length})
+      </h2>
+      <ul className="divide-y divide-line">
+        {saved.map((item) => (
+          <li key={item.id} className="flex items-center gap-4 py-4">
+            <span className="size-16 shrink-0 overflow-hidden rounded-sm bg-linen">
+              <ItemThumb visual={item.kind === "sample" || item.kind === "fabric_meter" ? { ...item.visual, render: "swatch" } : item.visual} className="h-full w-full" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[15px]">{item.title}</p>
+              <p className="text-sm text-ink-soft">{item.subtitle ?? formatCLP(item.unitPrice)}</p>
+            </div>
+            <Button size="sm" variant="secondary" onClick={() => moveToCart(item.id)}>
+              Mover al carro
+            </Button>
+            <button type="button" onClick={() => removeSaved(item.id)} className="cursor-pointer text-[13px] text-ink-soft underline underline-offset-2">
+              Quitar
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   const submitCoupon = (e: FormEvent) => {
     e.preventDefault();
     if (!code.trim()) return;
@@ -50,7 +77,7 @@ export function CartView() {
     <div className="container-page pb-10">
       <PageHeader breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Carro" }]} title="Tu carro" description={cart.length ? `${cart.length} ${cart.length === 1 ? "ítem" : "ítems"}` : undefined} />
 
-      {cart.length === 0 ? (
+      {cart.length === 0 && (
         <EmptyState
           icon={<ShoppingBag />}
           title="Tu carro está vacío"
@@ -69,7 +96,9 @@ export function CartView() {
             </div>
           }
         />
-      ) : (
+      )}
+      {cart.length === 0 && savedSection}
+      {cart.length > 0 && (
         <div className="grid gap-10 lg:grid-cols-12">
           <section className="lg:col-span-7 xl:col-span-8" aria-label="Productos en el carro">
             {needsShipping(cart) && !isSampleOnly(cart) && (
@@ -101,33 +130,7 @@ export function CartView() {
                 </li>
               ))}
             </ul>
-
-            {saved.length > 0 && (
-              <section className="mt-12" aria-labelledby="h-guardados">
-                <h2 id="h-guardados" className="text-heading mb-2">
-                  Guardados para después ({saved.length})
-                </h2>
-                <ul className="divide-y divide-line">
-                  {saved.map((item) => (
-                    <li key={item.id} className="flex items-center gap-4 py-4">
-                      <span className="size-16 shrink-0 overflow-hidden rounded-sm bg-linen">
-                        <ItemThumb visual={item.kind === "sample" || item.kind === "fabric_meter" ? { ...item.visual, render: "swatch" } : item.visual} className="h-full w-full" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px]">{item.title}</p>
-                        <p className="text-sm text-ink-soft">{item.subtitle ?? formatCLP(item.unitPrice)}</p>
-                      </div>
-                      <Button size="sm" variant="secondary" onClick={() => moveToCart(item.id)}>
-                        Mover al carro
-                      </Button>
-                      <button type="button" onClick={() => removeSaved(item.id)} className="cursor-pointer text-[13px] text-ink-soft underline underline-offset-2">
-                        Quitar
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {savedSection}
           </section>
 
           <aside className="lg:col-span-5 xl:col-span-4" aria-label="Resumen de compra">

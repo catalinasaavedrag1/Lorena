@@ -13,7 +13,7 @@ import { productVisual } from "@/services/catalog";
 type View = { id: string; label: string; kind: "photo" | "art" | "detail"; ref?: string; ratio?: "portrait" | "square" | "landscape" };
 
 /** Galería con miniaturas y ampliación con lupa (fotos subidas o ilustraciones de la tela elegida). */
-export function ProductGallery({ product, variant }: { product: Product; variant: ProductVariant }) {
+export function ProductGallery({ product, variant }: { product: Product; variant?: ProductVariant }) {
   const visual = useQuery((db) => productVisual(db, product, variant), [product, variant]);
   const views: View[] = [
     ...product.photos.map((ref, i) => ({ id: `p${i}`, label: `Fotografía ${i + 1}`, kind: "photo" as const, ref })),

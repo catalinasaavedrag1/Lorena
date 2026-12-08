@@ -158,11 +158,10 @@ export function FabricFacetPanel({
 export interface ActiveChip {
   id: string;
   label: string;
-  onRemove: () => void;
 }
 
 /** Chips de filtros activos con "Limpiar". */
-export function ActiveFilterChips({ chips, onClear, className }: { chips: ActiveChip[]; onClear: () => void; className?: string }) {
+export function ActiveFilterChips({ chips, onRemove, onClear, className }: { chips: ActiveChip[]; onRemove: (id: string) => void; onClear: () => void; className?: string }) {
   if (!chips.length) return null;
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
@@ -171,7 +170,7 @@ export function ActiveFilterChips({ chips, onClear, className }: { chips: Active
         <button
           key={c.id}
           type="button"
-          onClick={c.onRemove}
+          onClick={() => onRemove(c.id)}
           className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2 pl-3 text-[13px] hover:border-ink"
           aria-label={`Quitar filtro ${c.label}`}
         >

@@ -73,35 +73,36 @@ export function FabricCatalog() {
     navigate((f) => ({ values: {}, sort: f.sort, page: 1, categoria: undefined }));
   };
 
-  const chips: ActiveChip[] = [];
-  if (category) chips.push({ id: "categoria", label: `Categoría: ${category.name}`, onRemove: () => navigate((f) => ({ ...f, page: 1, categoria: undefined })) });
+  type Chip = ActiveChip & { remove: { kind: "categoria" | "precio" | "q" } | { kind: "facet"; key: FabricFacetKey; value: string } };
+  const chips: Chip[] = [];
+  if (category) chips.push({ id: "categoria", label: `Categoría: ${category.name}`, remove: { kind: "categoria" } });
   for (const key of FABRIC_FACET_ORDER) {
     const facet = facets.find((x) => x.key === key);
     for (const value of state.values[key] ?? []) {
       const opt = facet?.options.find((o) => o.value === value);
       const label = facet?.kind === "toggle" ? (facet?.label ?? key) : `${facet?.label ?? key}: ${opt?.label ?? value}`;
-      chips.push({ id: `${key}-${value}`, label, onRemove: () => toggle(key, value) });
+      chips.push({ id: `${key}-${value}`, label, remove: { kind: "facet", key, value } });
     }
   }
   if (state.priceMin != null || state.priceMax != null)
-    chips.push({
-      id: "precio",
-      label: `Precio: ${formatCLP(state.priceMin ?? bounds.min)} – ${formatCLP(state.priceMax ?? bounds.max)}`,
-      onRemove: () => {
-        setResetKey((k) => k + 1);
-        setPrice(undefined, undefined);
-      },
-    });
-  if (state.q)
-    chips.push({
-      id: "q",
-      label: `Búsqueda: «${state.q}»`,
-      onRemove: () => {
-        clearTimeout(qTimer.current);
-        setDraftQ("");
-        navigate((f) => ({ ...f, page: 1, q: undefined }));
-      },
-    });
+    chips.push({ id: "precio", label: `Precio: ${formatCLP(state.priceMin ?? bounds.min)} – ${formatCLP(state.priceMax ?? bounds.max)}`, remove: { kind: "precio" } });
+  if (state.q) chips.push({ id: "q", label: `Búsqueda: «${state.q}»`, remove: { kind: "q" } });
+
+  const removeChip = (id: string) => {
+    const chip = chips.find((c) => c.id === id);
+    if (!chip) return;
+    const r = chip.remove;
+    if (r.kind === "facet") toggle(r.key, r.value);
+    else if (r.kind === "categoria") navigate((f) => ({ ...f, page: 1, categoria: undefined }));
+    else if (r.kind === "precio") {
+      setResetKey((k) => k + 1);
+      setPrice(undefined, undefined);
+    } else {
+      clearTimeout(qTimer.current);
+      setDraftQ("");
+      navigate((f) => ({ ...f, page: 1, q: undefined }));
+    }
+  };
   const activeCount = chips.length;
 
   const panel = (inSheet: boolean) => (
@@ -200,7 +201,7 @@ export function FabricCatalog() {
             </div>
           </div>
 
-          <ActiveFilterChips chips={chips} onClear={clearAll} className="pt-4" />
+          <ActiveFilterChips chips={chips} onRemove={removeChip} onClear={clearAll} className="pt-4" />
 
           <div aria-busy={pending} className={cn("pt-6 transition-opacity", pending && "opacity-60")}>
             {page.items.length === 0 ? (

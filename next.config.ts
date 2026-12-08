@@ -5,7 +5,7 @@ import { SECTION_REDIRECTS } from "./src/config/redirects";
  * Dos modos de compilación:
  * - Normal (`next build` / `next start`): Cache Components y prerenderizado parcial.
  * - Exportación estática (`STATIC_EXPORT=true`, usado por GitHub Pages): HTML/JS
- *   estático en `out/`, servido bajo `PAGES_BASE_PATH` (p. ej. `/lorena`). Next no
+ *   estático en `out/`, servido bajo `PAGES_BASE_PATH` (p. ej. `/Lorena`). Next no
  *   admite Cache Components ni redirecciones en este modo, así que se omiten.
  */
 const staticExport = process.env.STATIC_EXPORT === "true";

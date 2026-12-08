@@ -1,4 +1,4 @@
-/** Prefijo de publicación (p. ej. `/lorena` en GitHub Pages; vacío en `next start`). */
+/** Prefijo de publicación (p. ej. `/Lorena` en GitHub Pages; vacío en `next start`). */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** Para `<a href>` nativos: `next/link` y el router ya agregan el prefijo solos. */

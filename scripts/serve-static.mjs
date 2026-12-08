@@ -5,7 +5,7 @@
  * `404.html` con estado 404 para lo que no existe. Las rutas sin prefijo se
  * redirigen al prefijo (comodidad para las pruebas de punta a punta).
  *
- *   PAGES_BASE_PATH=/lorena PORT=3300 node scripts/serve-static.mjs [carpeta]
+ *   PAGES_BASE_PATH=/Lorena PORT=3300 node scripts/serve-static.mjs [carpeta]
  */
 import fs from "node:fs";
 import http from "node:http";

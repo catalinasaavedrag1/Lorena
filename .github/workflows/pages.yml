@@ -33,7 +33,7 @@ jobs:
       - name: Exportación estática
         run: npm run build:pages
         env:
-          # Prefijo del sitio, p. ej. /lorena (vacío con dominio propio).
+          # Prefijo del sitio, p. ej. /Lorena (vacío con dominio propio).
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_TELEMETRY_DISABLED: "1"
       - uses: actions/upload-pages-artifact@v3

@@ -26,9 +26,9 @@ npm run dev          # http://localhost:3000
 | `npm run lint` | ESLint (Next, React Hooks, a11y) |
 | `npm test` | Vitest + Testing Library (servicios, componentes y flujos) |
 | `npm run e2e` | Playwright: los 7 flujos de punta a punta (requiere `npm run build`; levanta `next start` en el puerto 3200) |
-| `npm run build:pages` | Exportación estática en `out/` para GitHub Pages (usa `PAGES_BASE_PATH`, p. ej. `/lorena`) |
-| `npm run preview:pages` | Sirve `out/` imitando a GitHub Pages (`PAGES_BASE_PATH=/lorena PORT=3300`) |
-| `npm run e2e:pages` | Los mismos flujos contra la exportación estática (`PAGES_BASE_PATH=/lorena`) |
+| `npm run build:pages` | Exportación estática en `out/` para GitHub Pages (usa `PAGES_BASE_PATH`, p. ej. `/Lorena`) |
+| `npm run preview:pages` | Sirve `out/` imitando a GitHub Pages (`PAGES_BASE_PATH=/Lorena PORT=3300`) |
+| `npm run e2e:pages` | Los mismos flujos contra la exportación estática (`PAGES_BASE_PATH=/Lorena`) |
 
 Datos de prueba: en el checkout hay cupones demo (`BIENVENIDA10`, `TALLER15`, `DEMO5000`); en
 **Mi cuenta** se puede entrar como cliente demo; en **/admin** se elige una persona del equipo
@@ -37,7 +37,7 @@ importar y restablecer los datos.
 
 ## Demo publicada (GitHub Pages)
 
-**https://catalinasaavedrag1.github.io/lorena/**
+**https://catalinasaavedrag1.github.io/Lorena/**
 
 El workflow `.github/workflows/pages.yml` compila una exportación estática y la publica en cada
 push a la rama principal del repositorio (o a mano desde la pestaña *Actions*). Requisito único en

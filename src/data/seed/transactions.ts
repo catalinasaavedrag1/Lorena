@@ -410,7 +410,7 @@ export function buildTransactions(ctx: Ctx) {
       items,
       delivery: { method, address: method === "despacho" ? addr : undefined, region: addr?.region ?? "Región Metropolitana", comuna: addr?.comuna ?? "Providencia", cost: shipping, days: { min: 2, max: 4 } },
       document: { type: d.customer === "paula" || d.customer === "rodrigo" ? "factura" : "boleta" },
-      payment: { method: "credito", status: totals.balance > 0 ? "abono_pagado" : "pagado", reference: `SIM-${orderSeq}`, last4: "4242", paidAmount: totals.payNow, balanceDue: totals.balance },
+      payment: { method: "credito", status: totals.balance > 0 ? "abono_pagado" : "pagado", reference: `SIM-${orderSeq}`, paidAmount: totals.payNow, balanceDue: totals.balance },
       totals: { subtotal: totals.subtotal, discount: totals.discount, shipping: totals.shipping, tax: totals.tax, total: totals.total, payNow: totals.payNow, balance: totals.balance },
       status: d.status,
       events: reached.map((s, i) => ({ at: at(d.days + i * 2, 15), status: s as OrderStatus })),
@@ -547,7 +547,8 @@ export function buildTransactions(ctx: Ctx) {
   for (const f of fabrics) {
     const rand = seeded(f.code);
     f.variants.forEach((v, vi) => {
-      const count = rand() < 0.35 ? 2 : 1;
+      if (v.availability === "out_of_stock" || v.availability === "on_request") return;
+      const count = v.availability === "low_stock" ? 1 : rand() < 0.35 ? 2 : 1;
       for (let k = 0; k < count; k++) {
         const length = f.rollWidthCm >= 280 ? 40 : 50;
         const low = v.availability === "low_stock" && k === 0;
@@ -563,7 +564,7 @@ export function buildTransactions(ctx: Ctx) {
           isRemnant: false,
         });
       }
-      if (rand() < 0.4) {
+      if (v.availability !== "low_stock" && rand() < 0.4) {
         rolls.push({ id: `roll_${v.id}_r`, fabricId: f.id, variantId: v.id, lot: "REM", lengthM: 4, remainingM: Math.round((0.8 + rand() * 2.8) * 10) / 10, location: "Remanentes", receivedAt: at(-30), isRemnant: true });
       }
     });

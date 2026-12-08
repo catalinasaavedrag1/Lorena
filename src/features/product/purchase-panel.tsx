@@ -55,7 +55,7 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
   const base = displayPrice(product);
   const isDirect = product.commerceMode === "direct" && !!variant;
   const isQuote = product.commerceMode === "service" || product.priceMode === "quote";
-  const configHref = product.configuratorId ? `${configuratorPath(db, product.configuratorId)}${product.configuratorId === "tapiceria" ? "" : `?producto=${product.id}`}` : "/a-medida";
+  const configHref = product.configuratorId ? `${configuratorPath(db, product.configuratorId)}?producto=${product.id}` : "/a-medida";
   const fabricVariant = fabric?.variants.find((v) => v.colorId === variant?.colorId) ?? fabric?.variants[0];
   const stockNote =
     availability === "low_stock" ? `Quedan ${variant?.stock} unidades` : availability === "out_of_stock" ? "Sin stock en esta variante" : availability === "made_to_order" ? `Se fabrica bajo pedido · ${formatDays(product.leadTime)}` : null;
@@ -153,7 +153,7 @@ export function PurchasePanel({ product, state, compact, onDone, boardSlot }: { 
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2">
             {isQuote ? (
-              <Link href={product.configuratorId ? configHref : "/tapiceria/cotizar"} className={buttonClass("primary", "lg", "flex-1")}>
+              <Link href={product.configuratorId ? configHref : `/tapiceria/cotizar?producto=${product.id}`} className={buttonClass("primary", "lg", "flex-1")}>
                 <FileText className="size-[18px]" aria-hidden /> Solicitar cotización
               </Link>
             ) : (

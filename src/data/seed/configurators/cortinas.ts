@@ -1,0 +1,167 @@
+import type { ConfiguratorSchema } from "@/domain";
+
+export const cortinas: Omit<ConfiguratorSchema, "updatedAt"> = {
+  id: "cortinas",
+  slug: "cortinas",
+  name: "Cortinas a medida",
+  tagline: "Cabezal, medidas, tela y terminaciones",
+  description: "Diseña cortinas para cada ventana con cálculo de consumo de tela y precio estimado.",
+  productId: "prd_cortinas-a-medida",
+  fabricApplication: "cortinas",
+  previewKind: "curtain",
+  measurementKind: "window",
+  multiItem: false,
+  leadTime: { min: 8, max: 14 },
+  active: true,
+  version: 1,
+  steps: [
+    {
+      id: "ambiente",
+      title: "Ambiente y ventana",
+      shortTitle: "Ambiente",
+      description: "Cuéntanos dónde irán las cortinas.",
+      fields: [
+        { id: "room", kind: "visual-choice", label: "Ambiente", required: true, default: "living", options: [
+          { value: "living", label: "Living", icon: "room-living" },
+          { value: "dormitorio", label: "Dormitorio", icon: "room-dormitorio" },
+          { value: "comedor", label: "Comedor", icon: "room-comedor" },
+          { value: "oficina", label: "Oficina", icon: "room-oficina" },
+          { value: "otro", label: "Otro", icon: "room-otro" },
+        ] },
+        { id: "windowName", kind: "text", label: "Nombre de la ventana", placeholder: "Ej.: Ventana living", default: "", width: "half" },
+        { id: "windows", kind: "number", label: "Cantidad de ventanas iguales", unit: "un", min: 1, max: 12, step: 1, default: 1, required: true, width: "half", help: "Si tus ventanas tienen medidas distintas, configúralas por separado." },
+      ],
+    },
+    {
+      id: "tipo",
+      title: "Tipo de cortina",
+      shortTitle: "Tipo",
+      priceKind: "labor",
+      fields: [
+        { id: "style", kind: "visual-choice", label: "Tipo de cortina", required: true, default: "onda", options: [
+          { value: "onda", label: "Onda perfecta", description: "Ondas regulares sobre riel.", icon: "heading-onda", priceDelta: 7900, priceUnit: "por_metro_lineal" },
+          { value: "pliegues", label: "Pliegues", description: "Pliegue francés cosido.", icon: "heading-pliegues", priceDelta: 9900, priceUnit: "por_metro_lineal" },
+          { value: "argollas", label: "Argollas", description: "Ojetillos metálicos para barra.", icon: "heading-argollas", priceDelta: 6900, priceUnit: "por_metro_lineal" },
+          { value: "cinta", label: "Cinta fruncidora", description: "Fruncido clásico y versátil.", icon: "heading-cinta", priceDelta: 3900, priceUnit: "por_metro_lineal" },
+          { value: "presillas", label: "Presillas", description: "Tiras de tela para barra.", icon: "heading-presillas", priceDelta: 4900, priceUnit: "por_metro_lineal" },
+          { value: "visillo", label: "Visillo", description: "Tela translúcida y liviana.", icon: "heading-visillo", priceDelta: 3900, priceUnit: "por_metro_lineal" },
+          { value: "blackout", label: "Blackout", description: "Oscuridad total.", icon: "heading-blackout", priceDelta: 7900, priceUnit: "por_metro_lineal" },
+          { value: "doble", label: "Cortina doble", description: "Visillo y cortina en riel doble.", icon: "heading-doble", priceDelta: 12900, priceUnit: "por_metro_lineal" },
+        ] },
+      ],
+    },
+    {
+      id: "medidas",
+      title: "Medidas",
+      shortTitle: "Medidas",
+      description: "Mide en centímetros con huincha metálica. Si tienes dudas, puedes solicitar una visita.",
+      diagram: "window",
+      fields: [
+        { id: "windowWidth", kind: "measurement", label: "Ancho de la ventana", unit: "cm", min: 40, max: 800, step: 0.5, required: true, default: 180, diagramKey: "windowWidth", width: "half" },
+        { id: "railWidth", kind: "measurement", label: "Ancho de la barra o riel", unit: "cm", min: 50, max: 850, step: 0.5, required: true, default: 210, diagramKey: "railWidth", width: "half", help: "Recomendamos 15 cm adicionales por lado." },
+        { id: "railToFloor", kind: "measurement", label: "Altura desde el riel al piso", unit: "cm", min: 80, max: 450, step: 0.5, required: true, default: 250, diagramKey: "railToFloor", width: "half" },
+        { id: "length", kind: "choice", label: "Largo deseado", required: true, default: "piso", options: [
+          { value: "alfeizar", label: "Hasta el alféizar", icon: "length-alfeizar" },
+          { value: "bajo", label: "Bajo la ventana", icon: "length-bajo" },
+          { value: "piso", label: "Hasta el piso", icon: "length-piso" },
+          { value: "caida", label: "Con caída sobre el piso", icon: "length-caida" },
+        ] },
+        { id: "railToSill", kind: "measurement", label: "Altura desde el riel al alféizar", unit: "cm", min: 30, max: 300, step: 0.5, default: 150, diagramKey: "railToSill", width: "half", required: true, visibleIf: { field: "length", op: "in", value: ["alfeizar", "bajo"] } },
+        { id: "floorGap", kind: "measurement", label: "Separación respecto al piso", unit: "cm", min: 0, max: 10, step: 0.5, default: 1, diagramKey: "floorGap", width: "half", visibleIf: { field: "length", op: "eq", value: "piso" } },
+        { id: "puddle", kind: "measurement", label: "Caída adicional sobre el piso", unit: "cm", min: 2, max: 25, step: 1, default: 8, diagramKey: "puddle", width: "half", visibleIf: { field: "length", op: "eq", value: "caida" } },
+        { id: "finalHeight", kind: "measurement", label: "Altura final deseada (opcional)", unit: "cm", min: 0, max: 450, step: 0.5, default: 0, width: "half", help: "Déjalo en 0 para usar la altura calculada." },
+        { id: "panels", kind: "choice", label: "Cantidad de paños", required: true, default: "2", options: [
+          { value: "1", label: "1 paño", description: "Abre hacia un lado" },
+          { value: "2", label: "2 paños", description: "Apertura central" },
+          { value: "3", label: "3 paños" },
+          { value: "4", label: "4 paños" },
+        ] },
+        { id: "mount", kind: "choice", label: "Instalación del riel", default: "muro", options: [
+          { value: "muro", label: "En muro" },
+          { value: "cielo", label: "En cielo" },
+        ] },
+      ],
+    },
+    {
+      id: "tela",
+      title: "Tela",
+      shortTitle: "Tela",
+      description: "Telas del catálogo maestro aptas para cortinas.",
+      fields: [
+        { id: "fabric", kind: "fabric", label: "Tela principal", required: true, fabricApplication: "cortinas" },
+        { id: "sheerFabric", kind: "fabric", label: "Tela del visillo", required: true, fabricApplication: "visillos", visibleIf: { field: "style", op: "eq", value: "doble" } },
+      ],
+    },
+    {
+      id: "confeccion",
+      title: "Confección",
+      shortTitle: "Confección",
+      priceKind: "finish",
+      fields: [
+        { id: "fullness", kind: "choice", label: "Nivel de fruncido", required: true, default: "estandar", options: [
+          { value: "ligero", label: "Ligero", description: "1,8 veces el ancho" },
+          { value: "estandar", label: "Estándar", description: "2,2 veces el ancho", badge: "Recomendado" },
+          { value: "completo", label: "Completo", description: "2,6 veces el ancho" },
+        ] },
+        { id: "pleat", kind: "choice", label: "Tipo de pliegue", default: "triple", visibleIf: { field: "style", op: "eq", value: "pliegues" }, options: [
+          { value: "doble", label: "Pliegue doble" },
+          { value: "triple", label: "Pliegue triple", priceDelta: 1500, priceUnit: "por_metro_lineal" },
+          { value: "copa", label: "Pliegue copa", priceDelta: 3500, priceUnit: "por_metro_lineal" },
+        ] },
+        { id: "topFinish", kind: "choice", label: "Terminación superior", default: "estandar", options: [
+          { value: "estandar", label: "Cabezal reforzado" },
+          { value: "alto", label: "Cabezal alto 12 cm", priceDelta: 1200, priceUnit: "por_metro_lineal" },
+          { value: "rigido", label: "Entretela rígida", priceDelta: 1800, priceUnit: "por_metro_lineal" },
+        ] },
+        { id: "bottomFinish", kind: "choice", label: "Terminación inferior", default: "plomo", options: [
+          { value: "recto", label: "Recta" },
+          { value: "plomo", label: "Con cordón de plomo", priceDelta: 900, priceUnit: "por_metro_lineal" },
+          { value: "pesos", label: "Pesos en esquinas", priceDelta: 1500, priceUnit: "por_pano" },
+        ] },
+        { id: "hem", kind: "choice", label: "Tipo de dobladillo", default: "doble-10", options: [
+          { value: "doble-10", label: "Doble de 10 cm" },
+          { value: "doble-5", label: "Doble de 5 cm" },
+          { value: "invisible", label: "Invisible a mano", priceDelta: 9900, priceUnit: "por_pano" },
+        ] },
+        { id: "lining", kind: "choice", label: "Forro", default: "sin", visibleIf: { field: "style", op: "nin", value: ["visillo"] }, options: [
+          { value: "sin", label: "Sin forro" },
+          { value: "algodon", label: "Forro de algodón", priceDelta: 6900, priceUnit: "por_metro" },
+          { value: "termico", label: "Forro térmico", priceDelta: 9900, priceUnit: "por_metro" },
+        ] },
+        { id: "blackoutLayer", kind: "toggle", label: "Capa blackout adicional", default: false, priceDelta: 8900, priceUnit: "por_metro", visibleIf: { field: "style", op: "nin", value: ["visillo", "blackout"] } },
+        { id: "hardware", kind: "choice", label: "Barra o riel", default: "ninguno", options: [
+          { value: "ninguno", label: "Ya tengo barra o riel" },
+          { value: "barra-metal", label: "Barra metálica Ø 25 mm", priceDelta: 14900, priceUnit: "por_metro_lineal" },
+          { value: "barra-madera", label: "Barra de madera Ø 35 mm", priceDelta: 18900, priceUnit: "por_metro_lineal" },
+          { value: "riel-onda", label: "Riel onda perfecta", priceDelta: 16900, priceUnit: "por_metro_lineal" },
+          { value: "riel-techo", label: "Riel de techo curvable", priceDelta: 19900, priceUnit: "por_metro_lineal" },
+        ] },
+      ],
+    },
+    {
+      id: "servicios",
+      title: "Servicios",
+      shortTitle: "Servicios",
+      priceKind: "service",
+      fields: [
+        { id: "delivery", kind: "choice", label: "Entrega", default: "despacho", options: [
+          { value: "despacho", label: "Despacho a domicilio", description: "Costo según comuna, en el checkout." },
+          { value: "retiro", label: "Retiro en taller", description: "Sin costo." },
+        ] },
+        { id: "installation", kind: "toggle", label: "Instalación por nuestro equipo", default: false, priceDelta: 24990, priceUnit: "fijo", help: "Incluye fijación del riel o barra y colgado de paños." },
+        { id: "measureVisit", kind: "toggle", label: "Visita para tomar medidas", default: false, priceDelta: 14990, priceUnit: "fijo", help: "Verificamos las medidas en terreno antes de confeccionar. El precio final se confirma tras la visita." },
+      ],
+    },
+    { id: "resumen", title: "Resumen", shortTitle: "Resumen", component: "summary", fields: [] },
+  ],
+  rules: [
+    { id: "rail-vs-window", stepId: "medidas", left: "railWidth", op: "gte", right: "windowWidth", message: "El riel normalmente es más ancho que la ventana. Revisa las medidas.", severity: "warning" },
+    { id: "sill-vs-floor", stepId: "medidas", when: { field: "length", op: "in", value: ["alfeizar", "bajo"] }, left: "railToSill", op: "lt", right: "railToFloor", message: "La altura al alféizar debe ser menor que la altura al piso.", severity: "error" },
+    { id: "final-height", stepId: "medidas", when: { field: "finalHeight", op: "gt", value: 0 }, left: "finalHeight", op: "lte", right: "railToFloor", offset: 25, message: "La altura final no puede superar la altura al piso más 25 cm.", severity: "error" },
+  ],
+  quoteTriggers: [
+    { id: "wide", when: { field: "railWidth", op: "gt", value: 450 }, reason: "Ventanas sobre 4,5 m requieren evaluación de uniones e instalación." },
+    { id: "tall", when: { field: "railToFloor", op: "gt", value: 300 }, reason: "Alturas sobre 3 m requieren evaluación de caída e instalación." },
+    { id: "visit", when: { field: "measureVisit", op: "truthy" }, reason: "Solicitaste visita para tomar medidas: el precio se confirma tras la verificación." },
+  ],
+};

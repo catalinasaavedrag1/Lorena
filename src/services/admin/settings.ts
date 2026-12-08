@@ -10,6 +10,7 @@ import { brandColorKeys, type BrandColorKey } from "@/design-system/tokens";
 import { simulateLatency } from "@/lib/delay";
 import { getDb, replaceDb, updateDb } from "@/store/db-store";
 import type { MutationResult } from "./catalog";
+import { migrateDb } from "@/store/migrations";
 
 const fail = <T>(error: string): MutationResult<T> => ({ ok: false, error });
 
@@ -162,7 +163,7 @@ export function importDbJson(text: string): MutationResult<Db> {
   const missing = REQUIRED_KEYS.filter((k) => !(k in candidate));
   if (missing.length) return fail(`Faltan secciones en el archivo: ${missing.join(", ")}.`);
   if (!Array.isArray(candidate.products) || !Array.isArray(candidate.fabrics)) return fail("El archivo tiene un formato inesperado.");
-  const db = candidate as Db;
+  const db = migrateDb(candidate as Db);
   replaceDb(db);
   return { ok: true, value: db };
 }

@@ -13,6 +13,7 @@ import { create } from "zustand";
 import type { Db, DbCollectionKey } from "@/domain";
 import { APP } from "@/config/app";
 import { buildSeedDb } from "@/data/seed";
+import { migrateDb } from "./migrations";
 import { debounce, flushOnPageHide, readPersisted, removePersisted, writePersisted } from "./persistence";
 
 type Entity<K extends DbCollectionKey> = Db[K][number];
@@ -97,16 +98,16 @@ let listening = false;
 export function hydrateDb() {
   if (useDbStore.getState().hydrated) return;
   const stored = readPersisted<Db>(APP.storageKeys.db, APP.dbVersion);
-  const db = stored ?? buildSeedDb(new Date().toISOString());
+  const db = stored ? migrateDb(stored) : buildSeedDb(new Date().toISOString());
   useDbStore.setState((s) => ({ db, hydrated: true, revision: s.revision + 1 }));
-  if (!stored) writePersisted(APP.storageKeys.db, APP.dbVersion, db);
+  if (db !== stored) writePersisted(APP.storageKeys.db, APP.dbVersion, db);
   if (!listening && typeof window !== "undefined") {
     listening = true;
     flushOnPageHide(persist.flushPending);
     window.addEventListener("storage", (event) => {
       if (event.key !== APP.storageKeys.db) return;
       const fresh = readPersisted<Db>(APP.storageKeys.db, APP.dbVersion);
-      if (fresh) useDbStore.setState((s) => ({ db: fresh, revision: s.revision + 1 }));
+      if (fresh) useDbStore.setState((s) => ({ db: migrateDb(fresh), revision: s.revision + 1 }));
     });
   }
 }

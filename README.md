@@ -1,4 +1,4 @@
-# Casa Trama · e-commerce demostrativo de textiles, confección a medida y tapicería
+# Casa Lorena · e-commerce demostrativo de textiles, confección a medida y tapicería
 
 Frontend completo (sin backend) de una tienda de decoración y textiles para el hogar en Chile:
 compra directa, confección a medida con configuradores, servicios de tapicería por cotización,
@@ -8,8 +8,8 @@ con IVA incluido y medidas en centímetros y metros.
 > **Demostración.** Todo funciona en el navegador con datos simulados. No hay servidor, base de
 > datos, autenticación real, pagos reales, envío de correos ni inteligencia artificial. Los roles y
 > accesos del panel son visuales y **no constituyen seguridad real**. El asesor de decoración usa
-> reglas fijas y **no analiza fotografías**. La marca, la dirección, los teléfonos y las personas
-> del equipo son ficticios.
+> reglas fijas y **no analiza fotografías**. La dirección, los teléfonos y las personas del equipo
+> son ficticios.
 
 ## Puesta en marcha
 

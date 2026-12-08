@@ -86,7 +86,7 @@ function BrandForm({ brand }: { brand: BrandIdentity }) {
     >
       <Panel
         title="Nombre y logotipo"
-        description="La marca es provisional y configurable. Se usa en la cabecera, el pie, los correos simulados y los documentos."
+        description="La marca es configurable. Se usa en la cabecera, el pie, los correos simulados y los documentos."
         actions={
           <>
             <Button variant="ghost" size="sm" disabled={!dirty || saving} onClick={() => {

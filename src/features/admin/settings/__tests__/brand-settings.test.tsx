@@ -54,7 +54,7 @@ describe("<IdentitySettings>", () => {
         <IdentitySettings db={getDb()} />
       </>,
     );
-    expect(screen.getByRole("link", { name: /Casa Trama, ir al inicio/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Casa Lorena, ir al inicio/ })).toBeInTheDocument();
     const name = screen.getByRole("textbox", { name: "Nombre" });
     await user.clear(name);
     await user.type(name, "Telar del Sur");

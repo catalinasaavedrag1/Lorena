@@ -10,7 +10,11 @@ import { type SessionData, useSessionStore } from "@/store/session-store";
 export const useDb = (): Db => useDbStore((s) => s.db);
 
 /** true cuando los datos persistidos ya se cargaron en el navegador. */
-export const useHydrated = () => useDbStore((s) => s.hydrated) && useSessionStore((s) => s.hydrated);
+export function useHydrated() {
+  const db = useDbStore((s) => s.hydrated);
+  const session = useSessionStore((s) => s.hydrated);
+  return db && session;
+}
 
 /** Consulta derivada memorizada sobre la base. */
 export function useQuery<T>(fn: (db: Db) => T, deps: unknown[] = []): T {

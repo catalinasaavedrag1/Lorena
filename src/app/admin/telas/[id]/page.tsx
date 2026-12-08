@@ -1,0 +1,13 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/ui/feedback";
+import { FabricEditorView } from "@/features/admin/fabrics/fabric-editor";
+
+export const metadata = { title: "Tela" };
+
+export default function Page(props: PageProps<"/admin/telas/[id]">) {
+  return (
+    <Suspense fallback={<PageSkeleton rows={1} />}>
+      <FabricEditorView params={props.params} />
+    </Suspense>
+  );
+}

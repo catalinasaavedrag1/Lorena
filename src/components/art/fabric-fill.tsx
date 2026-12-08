@@ -44,9 +44,12 @@ function PatternMotif({ pattern, hex, accent, s }: { pattern: string; hex: strin
       const r = s * 0.09;
       const flower = (cx: number, cy: number, k: string) => (
         <g key={k} fill={accent}>
-          {[0, 72, 144, 216, 288].map((a) => (
-            <ellipse key={a} cx={cx + Math.cos((a * Math.PI) / 180) * r} cy={cy + Math.sin((a * Math.PI) / 180) * r} rx={r * 0.75} ry={r * 0.5} transform={`rotate(${a} ${cx + Math.cos((a * Math.PI) / 180) * r} ${cy + Math.sin((a * Math.PI) / 180) * r})`} opacity={0.8} />
-          ))}
+          {[0, 72, 144, 216, 288].map((a) => {
+            // Redondeo: Math.cos/sin pueden diferir en el último decimal entre servidor y navegador (hidratación).
+            const px = Math.round((cx + Math.cos((a * Math.PI) / 180) * r) * 1000) / 1000;
+            const py = Math.round((cy + Math.sin((a * Math.PI) / 180) * r) * 1000) / 1000;
+            return <ellipse key={a} cx={px} cy={py} rx={r * 0.75} ry={r * 0.5} transform={`rotate(${a} ${px} ${py})`} opacity={0.8} />;
+          })}
           <circle cx={cx} cy={cy} r={r * 0.45} fill={shade(accent, -0.3)} />
         </g>
       );

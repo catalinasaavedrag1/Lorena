@@ -258,7 +258,7 @@ function Kids({ f, s, p, d }: { f: Fill; s: Sheen; p: Room["palette"]; d: Record
       {/* Guirnalda */}
       <path d="M120 120 q 220 70 520 0" stroke="#8A7A66" strokeWidth={2} fill="none" />
       {[170, 250, 330, 410, 490, 570].map((x, i) => (
-        <path key={x} d={`M${x} ${136 + Math.sin(i) * 6} l14 30 l14 -30z`} fill={[d.art ?? p.accent, p.accent, "#E2C9A6"][i % 3]} />
+        <path key={x} d={`M${x} ${Math.round((136 + Math.sin(i) * 6) * 100) / 100} l14 30 l14 -30z`} fill={[d.art ?? p.accent, p.accent, "#E2C9A6"][i % 3]} />
       ))}
       <ellipse cx={420} cy={572} rx={300} ry={48} fill={d.rug ?? mix(p.floor, "#ffffff", 0.45)} />
       {/* Cama */}

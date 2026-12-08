@@ -515,7 +515,7 @@ export function UpholsteryQuote({ schema, init, onRestart }: { schema: Configura
                       </h3>
                       <RangeText price={itemPrices[i]!} className="text-[13px] text-ink-soft" />
                     </div>
-                    <dl className="mt-2 grid gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-2">
+                    <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]">
                       {itemSummary(db, schema, values, itemPrices[i]).map((r) => (
                         <div key={r.label} className="min-w-0">
                           <dt className="text-ink-faint">{r.label}</dt>
@@ -532,8 +532,8 @@ export function UpholsteryQuote({ schema, init, onRestart }: { schema: Configura
                         ))}
                       </ul>
                     )}
-                    <button type="button" onClick={() => openEditor(item.key)} className="mt-3 inline-flex cursor-pointer items-center gap-1 text-[13px] text-olive-deep underline decoration-line-strong underline-offset-4 hover:decoration-olive-deep">
-                      <Pencil className="size-3.5" aria-hidden /> Editar<span className="sr-only"> {itemTitle(values)}</span>
+                    <button type="button" onClick={() => openEditor(item.key)} aria-label={`Editar ${itemTitle(values)}`} className="mt-3 inline-flex cursor-pointer items-center gap-1 text-[13px] text-olive-deep underline decoration-line-strong underline-offset-4 hover:decoration-olive-deep">
+                      <Pencil className="size-3.5" aria-hidden /> Editar
                     </button>
                   </div>
                 </div>

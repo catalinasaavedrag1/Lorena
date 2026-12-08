@@ -111,24 +111,24 @@ export function ItemCard({
             </p>
           )}
           <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
-            <button type="button" onClick={() => onEdit(problem?.stepId)} className="inline-flex cursor-pointer items-center gap-1 text-olive-deep underline decoration-line-strong underline-offset-4 hover:decoration-olive-deep">
+            <button type="button" onClick={() => onEdit(problem?.stepId)} aria-label={`${problem ? "Completar" : "Editar"} ${title}`} className="inline-flex cursor-pointer items-center gap-1 text-olive-deep underline decoration-line-strong underline-offset-4 hover:decoration-olive-deep">
               <Pencil className="size-3.5" aria-hidden />
               {problem ? "Completar" : "Editar"}
-              <span className="sr-only"> {title}</span>
             </button>
-            <button type="button" onClick={onDuplicate} className="inline-flex cursor-pointer items-center gap-1 text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
+            <button type="button" onClick={onDuplicate} aria-label={`Duplicar ${title}`} className="inline-flex cursor-pointer items-center gap-1 text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
               <Copy className="size-3.5" aria-hidden />
-              Duplicar<span className="sr-only"> {title}</span>
+              Duplicar
             </button>
             <button
               type="button"
               onClick={onRemove}
+              aria-label={`Eliminar ${title}`}
               disabled={total <= 1}
               title={total <= 1 ? "La solicitud necesita al menos un mueble" : undefined}
               className="inline-flex cursor-pointer items-center gap-1 text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-danger disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50"
             >
               <Trash2 className="size-3.5" aria-hidden />
-              Eliminar<span className="sr-only"> {title}</span>
+              Eliminar
             </button>
           </div>
         </div>

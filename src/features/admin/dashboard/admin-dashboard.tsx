@@ -46,7 +46,7 @@ export function AdminDashboard() {
 function DashboardSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-label="Cargando resumen">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3 2xl:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-[92px] animate-pulse rounded-md bg-linen/60" />
         ))}
@@ -67,6 +67,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
   const salesDelta = relDelta(month.sales.total, month.previous.total);
   const avgDelta = relDelta(month.sales.average, month.previous.average);
   const lateCount = data.production.late.length;
+  const highPriority = data.quotes.toReview.filter((q) => q.priority === "alta").length;
 
   return (
     <div className="space-y-4">
@@ -75,7 +76,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
           Hola, {firstName}. Período: <span className="text-ink">{month.label}</span> (al {shortDay(today)}).
         </p>
       )}
-      <section aria-label="Indicadores" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+      <section aria-label="Indicadores" className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3 2xl:grid-cols-6">
         <StatTile label="Ventas del mes" icon={<TrendingUp />} value={formatCLP(month.sales.total)} delta={salesDelta ?? undefined} deltaLabel={salesDelta != null ? vs : "sin datos del mes anterior"} href="/admin/reportes" />
         <StatTile label="Ticket promedio" icon={<Receipt />} value={formatCLP(month.sales.average)} delta={avgDelta ?? undefined} deltaLabel={avgDelta != null ? vs : undefined} hint={`${month.sales.orders} pedidos`} href="/admin/reportes" />
         <StatTile
@@ -89,7 +90,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
           label="Cotizaciones por revisar"
           icon={<FileText />}
           value={data.quotes.toReview.length}
-          status={data.quotes.toReview.some((q) => q.priority === "alta") ? { tone: "warning", label: `${data.quotes.toReview.filter((q) => q.priority === "alta").length} prioritarias` } : undefined}
+          status={highPriority > 0 ? { tone: "warning", label: `${highPriority} ${highPriority === 1 ? "prioritaria" : "prioritarias"}` } : undefined}
           hint={`${data.quotes.waitingClient} esperan al cliente`}
           href="/admin/cotizaciones"
         />
@@ -97,7 +98,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
           label="Órdenes de trabajo activas"
           icon={<Factory />}
           value={data.production.active}
-          status={lateCount > 0 ? { tone: "danger", label: `${lateCount} atrasadas` } : { tone: "success", label: "Sin atrasos" }}
+          status={lateCount > 0 ? { tone: "danger", label: `${lateCount} ${lateCount === 1 ? "atrasada" : "atrasadas"}` } : { tone: "success", label: "Sin atrasos" }}
           hint={data.production.dueSoon.length ? `${data.production.dueSoon.length} vencen en 3 días` : undefined}
           href="/admin/produccion"
         />
@@ -105,7 +106,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
           label="Stock bajo"
           icon={<PackageX />}
           value={data.stock.alerts.length}
-          status={data.stock.out > 0 ? { tone: "danger", label: `${data.stock.out} agotados` } : data.stock.alerts.length ? { tone: "warning", label: "Bajo el punto de reposición" } : { tone: "success", label: "Todo en orden" }}
+          status={data.stock.out > 0 ? { tone: "danger", label: `${data.stock.out} ${data.stock.out === 1 ? "agotado" : "agotados"}` } : data.stock.alerts.length ? { tone: "warning", label: "Bajo el punto de reposición" } : { tone: "success", label: "Todo en orden" }}
           hint="telas y productos"
           href="/admin/inventario"
         />

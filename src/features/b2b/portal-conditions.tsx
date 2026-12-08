@@ -42,7 +42,7 @@ export function PortalConditions() {
     ["Abono para iniciar", `${data.deposits.map((d) => formatPercent(d)).join(" o ")} del total aprobado; el saldo se paga contra entrega o instalación, según indique cada cotización.`],
     ["Vigencia de presupuestos", data.validityDays ? `Hasta ${data.validityDays} días desde el envío. Vencido, puedes pedir una actualización.` : "Indicada en cada presupuesto."],
     ["Precios", `En pesos chilenos, con IVA (${formatPercent(data.taxRate)}) desglosado en cada cotización.`],
-    ["Muestras de tela", `${data.samples.freeCount} sin costo por solicitud; desde la cuarta, ${formatCLP(data.samples.unitPrice)} c/u (máximo ${data.samples.maxPerRequest}).`],
+    ["Muestras de tela", `${data.samples.freeCount} sin costo por solicitud; las siguientes, ${formatCLP(data.samples.unitPrice)} c/u (máximo ${data.samples.maxPerRequest}).`],
     ["Despacho e instalación", "Se cotizan por proyecto. Los traslados fuera de la Región Metropolitana se informan como ítem aparte."],
     ["Ejecutivo asignado", data.executive ? `${data.executive.name} · ${data.executive.email}` : `Equipo comercial · ${data.business.email}`],
   ];

@@ -8,7 +8,7 @@ import { AdminContentSkeleton, AdminGate } from "./admin-gate";
  */
 export function AdminShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-1 bg-canvas text-sm">
+    <div className="flex min-h-dvh flex-1 bg-canvas text-sm print:block print:min-h-0 print:bg-white">
       <AdminSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminTopbar />

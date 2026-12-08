@@ -71,6 +71,7 @@ export function ColumnChart({ data, label, format, height = 220 }: { data: Colum
   const scale = niceScale(Math.max(0, ...data.map((d) => d.value)));
   const maxIndex = data.reduce((best, d, i) => (d.value > (data[best]?.value ?? -1) ? i : best), 0);
   const every = Math.max(1, Math.ceil(data.length / 7));
+  const everyNarrow = Math.max(1, Math.ceil(data.length / 4));
   const current = active != null ? data[active] : undefined;
 
   if (!data.length) return <p className="text-sm text-ink-soft">Sin datos en el período.</p>;
@@ -80,8 +81,8 @@ export function ColumnChart({ data, label, format, height = 220 }: { data: Colum
       <div className="relative" style={{ height }}>
         {/* Rejilla y eje Y */}
         {scale.ticks.map((t) => (
-          <div key={t} className="absolute inset-x-0 flex items-center gap-2" style={{ bottom: `${(t / scale.max) * 100}%` }} aria-hidden>
-            <span className="w-14 shrink-0 translate-y-1/2 pr-1 text-right text-[11px] text-ink-faint tabular-nums">{format(t)}</span>
+          <div key={t} className="absolute inset-x-0 flex translate-y-1/2 items-center gap-2" style={{ bottom: `${(t / scale.max) * 100}%` }} aria-hidden>
+            <span className="w-14 shrink-0 pr-1 text-right text-[11px] text-ink-faint tabular-nums">{format(t)}</span>
             <span className={cn("h-px flex-1", t === 0 ? "bg-line-strong" : "bg-line")} />
           </div>
         ))}
@@ -133,8 +134,10 @@ export function ColumnChart({ data, label, format, height = 220 }: { data: Colum
       </div>
       <div className="ml-16 flex pt-1.5" aria-hidden>
         {data.map((d, i) => (
-          <span key={d.key} className="min-w-0 flex-1 truncate px-0.5 text-center text-[11px] text-ink-faint">
-            {i % every === 0 ? d.label.replace(/^Sem\. /, "") : ""}
+          <span key={d.key} className="relative h-4 min-w-0 flex-1">
+            {i % every === 0 && (
+              <span className={cn("absolute left-1/2 -translate-x-1/2 text-[11px] whitespace-nowrap text-ink-faint", i % everyNarrow !== 0 && "hidden sm:inline")}>{d.label.replace(/^Sem\. /, "")}</span>
+            )}
           </span>
         ))}
       </div>

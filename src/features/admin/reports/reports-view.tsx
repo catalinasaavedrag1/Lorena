@@ -117,7 +117,7 @@ function Reports({ today }: { today: string }) {
           onCsv={() => downloadCsv(file("ventas-por-periodo"), toCsv(["Período", "Desde", "Hasta", "Pedidos", "Ventas (CLP)"], byPeriod.map((b) => [b.label, b.start, b.end, b.orders, b.total])))}
           table={<DataTableView caption="Ventas por período" header={["Período", "Pedidos", "Ventas"]} align={["left", "right", "right"]} rows={byPeriod.map((b) => [b.label, b.orders, formatCLP(b.total)])} />}
         >
-          <ColumnChart data={byPeriod.map((b) => ({ key: b.key, label: b.label, value: b.total, detail: `${b.orders} ${b.orders === 1 ? "pedido" : "pedidos"}` }))} label="Ventas por período" format={compactCLP} />
+          <ColumnChart data={byPeriod.map((b) => ({ key: b.key, label: b.label, value: b.total, detail: `${b.orders} ${b.orders === 1 ? "pedido" : "pedidos"}` }))} label="Ventas por período" format={compactCLP} height={300} />
         </ChartCard>
 
         <ChartCard

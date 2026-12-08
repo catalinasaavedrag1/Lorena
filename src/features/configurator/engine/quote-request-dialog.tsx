@@ -110,7 +110,7 @@ export function QuoteRequestDialog({
             <p className="text-[15px] text-ink">
               Recibimos tu solicitud <strong className="font-medium">{result.number}</strong>.
             </p>
-            <p className="mt-1 text-sm text-ink-soft">Te avisaremos por correo a {result.request.contact.email}. Puedes revisar su estado en Mi cuenta.</p>
+            <p className="mt-1 text-sm text-ink-soft">Puedes revisar su estado en Mi cuenta con {result.request.contact.email}. (Demo: no se envían correos reales).</p>
           </div>
         </div>
         <ol className="mt-5 space-y-2 text-sm text-ink-soft">

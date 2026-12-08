@@ -25,7 +25,6 @@ const UNIT_SUFFIX: Record<PricingRule["unit"], string> = { CLP: "$", "CLP/m": "$
 
 type Drafts = Record<string, Record<string, string>>;
 
-const toDraft = (set: PricingRuleSet) => Object.fromEntries(set.rules.map((r) => [r.key, String(r.value)]));
 const ruleError = (raw: string | undefined) => {
   if (raw == null) return undefined;
   if (raw.trim() === "" || !Number.isFinite(Number(raw))) return "Ingresa un número";

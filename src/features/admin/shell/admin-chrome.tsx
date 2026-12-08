@@ -30,7 +30,7 @@ function AdminBrand() {
 /** Barra lateral fija (escritorio y tablet horizontal). */
 export function AdminSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line bg-surface lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line bg-surface lg:flex print:hidden!">
       <div className="flex h-14 items-center border-b border-line px-4">
         <AdminBrand />
       </div>
@@ -60,7 +60,7 @@ export function AdminTopbar() {
   const hydrated = useHydrated();
   const { member } = useStaff();
   return (
-    <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85">
+    <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85 print:hidden">
       <RolesDisclaimer />
       <div className="flex h-12 items-center gap-2 border-b border-line px-3 sm:px-5">
         <button type="button" onClick={nav.onOpen} className="inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-ink hover:bg-linen lg:hidden" aria-label="Abrir menú del panel">

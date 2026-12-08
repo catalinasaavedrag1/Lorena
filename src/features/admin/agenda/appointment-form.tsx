@@ -95,7 +95,9 @@ export function submitAppointment(draft: AppointmentDraft): { ok: true; appointm
   else if (closedReason(draft.date)) errors.date = "El taller no agenda citas los domingos.";
   if (!draft.slot) errors.slot = "Elige un bloque horario.";
   if (draft.date && draft.slot && !errors.date) {
-    if (!(freeSlots(getDb(), draft.date, SLOT_CAPACITY) as readonly string[]).includes(draft.slot)) errors.slot = "Ese bloque ya no tiene cupos (máximo 2 citas simultáneas).";
+    const allowed: readonly string[] = weekday(draft.date) === 6 ? TIME_SLOTS.slice(0, 2) : TIME_SLOTS;
+    if (!allowed.includes(draft.slot)) errors.slot = "Ese bloque está fuera del horario de atención.";
+    else if (!(freeSlots(getDb(), draft.date, SLOT_CAPACITY) as readonly string[]).includes(draft.slot)) errors.slot = "Ese bloque ya no tiene cupos (máximo 2 citas simultáneas).";
   }
   if (Object.keys(errors).length) return { ok: false, errors };
   const appointment = createAppointment({ ...draft, title: draft.title.trim(), notes: draft.notes.trim() });

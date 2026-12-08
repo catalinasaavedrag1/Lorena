@@ -43,7 +43,7 @@ export const productSchema = z
     care: z.array(z.string().trim().min(1, "No dejes elementos vacíos")),
     composition: z.string().trim().max(200),
     materialId: z.string().optional(),
-    attributes: z.record(z.string(), z.array(z.string())),
+    attributes: z.record(z.string(), z.array(z.string()).optional()),
     variants: z.array(variantSchema),
     collectionIds: z.array(z.string()),
     roomTypes: z.array(z.enum(["dormitorio", "living", "comedor", "terraza", "infantil", "comercial"])),
@@ -82,7 +82,7 @@ export function formToInput(v: ProductFormValues): ProductInput {
     fabricId: v.fabricId || undefined,
     configuratorId: v.configuratorId || undefined,
     service: v.commerceMode === "service" ? (v.service ?? { furniture: "", work: "" }) : undefined,
-    attributes: Object.fromEntries(Object.entries(v.attributes).filter(([, vals]) => vals.length > 0)),
+    attributes: Object.fromEntries(Object.entries(v.attributes).filter((e): e is [string, string[]] => !!e[1]?.length)),
     variants: v.variants.map((x) => ({ ...x, colorId: x.colorId || undefined, sizeId: x.sizeId || undefined, compareAtPrice: x.compareAtPrice || undefined, dimensions: x.dimensions || undefined, madeToOrder: x.madeToOrder || undefined })),
   };
 }

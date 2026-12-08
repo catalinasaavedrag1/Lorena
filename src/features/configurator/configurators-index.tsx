@@ -14,11 +14,12 @@ import { configuratorFromPrice, configuratorRender } from "@/services/configurat
 import { fabricIncompatibility } from "@/services/configurator/validation";
 import { readDraft } from "./lib/drafts";
 
-/** Tela destacada compatible para ilustrar cada configurador. */
-function artLook(db: Db, schema: ConfiguratorSchema) {
+/** Tela destacada compatible para ilustrar cada configurador (varía por posición para dar color al índice). */
+function artLook(db: Db, schema: ConfiguratorSchema, index: number) {
   const ctx = { fabrics: db.fabrics, applications: db.fabricApplications };
-  const fabric = db.fabrics.filter((f) => f.active && !fabricIncompatibility(f, schema.fabricApplication, ctx)).sort((a, b) => Number(b.featured) - Number(a.featured) || a.code.localeCompare(b.code))[0];
-  const variant = fabric?.variants[Math.min(1, fabric.variants.length - 1)];
+  const candidates = db.fabrics.filter((f) => f.active && f.featured && !fabricIncompatibility(f, schema.fabricApplication, ctx)).sort((a, b) => a.code.localeCompare(b.code));
+  const fabric = candidates[index % Math.max(1, candidates.length)];
+  const variant = fabric?.variants[(index + 1) % Math.max(1, fabric.variants.length)];
   return { hex: variant?.hex ?? "#D8CDBB", accentHex: variant?.accentHex, pattern: fabric?.pattern ?? "liso", texture: fabric?.texture ?? "lino" };
 }
 
@@ -36,7 +37,7 @@ export function ConfiguratorsIndex() {
     (db) =>
       db.configurators
         .filter((c) => c.active && !c.multiItem)
-        .map((schema) => ({ schema, from: configuratorFromPrice(db, schema), look: artLook(db, schema), render: configuratorRender(schema) })),
+        .map((schema, i) => ({ schema, from: configuratorFromPrice(db, schema), look: artLook(db, schema, i), render: configuratorRender(schema) })),
     [],
   );
   const [drafts, setDrafts] = useState<Array<{ id: ConfiguratorId; name: string; savedAt: string }>>([]);

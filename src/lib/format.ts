@@ -55,13 +55,19 @@ const dateTimeFmt = new Intl.DateTimeFormat(APP.locale, {
   timeZone: APP.timeZone,
 });
 
+/**
+ * Las fechas sin hora ("2026-12-13") son días del calendario: se fijan a
+ * mediodía UTC para que la zona horaria de Chile no las corra al día anterior.
+ */
+const toDate = (iso: string) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00Z` : iso);
+
 export function formatDate(iso: string | undefined | null): string {
   if (!iso) return "—";
-  return dateFmt.format(new Date(iso));
+  return dateFmt.format(toDate(iso));
 }
 
 export function formatDateLong(iso: string): string {
-  return dateLongFmt.format(new Date(iso));
+  return dateLongFmt.format(toDate(iso));
 }
 
 export function formatDateTime(iso: string): string {

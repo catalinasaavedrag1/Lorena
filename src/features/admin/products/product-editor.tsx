@@ -376,6 +376,7 @@ export function ProductForm({ product, initial }: { product?: Product; initial: 
                 <Controller
                   control={control}
                   name={`attributes.${attr.id}`}
+                  defaultValue={[]}
                   render={({ field }) => (
                     <MultiPicker
                       label={attr.name}
@@ -471,17 +472,16 @@ export function ProductForm({ product, initial }: { product?: Product; initial: 
 }
 
 function ProductPreview({ control, base, id }: { control: Control<ProductFormValues>; base: ProductInput; id?: string }) {
+  // Sin memo: useWatch puede devolver el mismo objeto mutado entre cambios.
   const values = useWatch({ control }) as ProductFormValues;
-  const preview = useMemo<Product>(() => {
-    const input = (() => {
-      try {
-        return formToInput({ ...inputToForm(base), ...values, variants: (values.variants ?? []).map((v) => ({ ...v, price: Number(v.price) || 0, stock: Number(v.stock) || 0, reorderPoint: Number(v.reorderPoint) || 0 })) });
-      } catch {
-        return base;
-      }
-    })();
-    return { ...input, id: id ?? "preview", name: input.name || "Nombre del producto", basePrice: Number(input.basePrice) || 0, createdAt: "", salesCount: 0 };
-  }, [values, base, id]);
+  const input = (() => {
+    try {
+      return formToInput({ ...inputToForm(base), ...values, variants: (values.variants ?? []).map((v) => ({ ...v, price: Number(v.price) || 0, stock: Number(v.stock) || 0, reorderPoint: Number(v.reorderPoint) || 0 })) });
+    } catch {
+      return base;
+    }
+  })();
+  const preview: Product = { ...input, id: id ?? "preview", name: input.name || "Nombre del producto", basePrice: Number(input.basePrice) || 0, createdAt: "", salesCount: 0 };
   return (
     <div inert aria-label="Vista previa de la tarjeta de producto" className="mx-auto max-w-56">
       <ProductCard product={preview} sizes="sm" />

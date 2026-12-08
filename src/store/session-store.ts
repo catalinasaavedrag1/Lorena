@@ -74,6 +74,7 @@ export function hydrateSession() {
 export function resetSession({ keepStaff = false } = {}) {
   const { staffId, staffRole } = useSessionStore.getState();
   removePersisted(APP.storageKeys.session);
-  useSessionStore.setState({ ...emptySession(), ...(keepStaff ? { staffId, staffRole } : {}), hydrated: true });
+  // setState mezcla: las claves opcionales ausentes en emptySession() deben limpiarse explícitamente.
+  useSessionStore.setState({ ...emptySession(), customerId: undefined, couponCode: undefined, lastOrderId: undefined, staffId: keepStaff ? staffId : undefined, staffRole: keepStaff ? staffRole : undefined, hydrated: true });
   persist.flush(snapshot());
 }

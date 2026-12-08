@@ -106,7 +106,9 @@ export const itemEffective = (schema: ConfiguratorSchema, values: ConfigValues) 
 
 /** Resumen legible de un mueble (todos sus pasos, sin el nombre). */
 export function itemSummary(db: Db, schema: ConfiguratorSchema, values: ConfigValues, price?: PriceBreakdown): LabelValue[] {
-  const rows = itemSteps(schema).flatMap((step) => stepSummary(db, { ...step, fields: step.fields.filter((f) => f.id !== "label") }, values));
+  // Sin el nombre (ya es el título) ni "Quiero elegir una tela" cuando la tela está indicada.
+  const skip = (id: string) => id === "label" || (id === "fabricMode" && str(values.fabricMode, "elegir") === "elegir");
+  const rows = itemSteps(schema).flatMap((step) => stepSummary(db, { ...step, fields: step.fields.filter((f) => !skip(f.id)) }, values));
   const results = (price?.results ?? []).map((r) => ({ label: "Tela estimada", value: r.value }));
   return [...rows, ...results];
 }

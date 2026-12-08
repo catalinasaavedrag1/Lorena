@@ -99,11 +99,11 @@ export function SelectFilter({ label, options, value, onChange, allLabel = "Toda
  * - `onClear`: muestra "Limpiar filtros" cuando hay algún filtro activo.
  * - `children`: acciones adicionales alineadas a la derecha.
  */
-export function FilterBar({ search, filters = [], onClear, children, className }: { search?: { value: string; onChange: (v: string) => void; placeholder?: string }; filters?: FilterControl[]; onClear?: () => void; children?: ReactNode; className?: string }) {
+export function FilterBar({ search, filters = [], onClear, children, className }: { search?: { value: string; onChange: (v: string) => void; placeholder?: string; label?: string }; filters?: FilterControl[]; onClear?: () => void; children?: ReactNode; className?: string }) {
   const active = !!search?.value || filters.some((f) => f.value.length > 0);
   return (
     <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", className)}>
-      {search && <SearchField value={search.value} onChange={search.onChange} placeholder={search.placeholder} className="w-full sm:w-64" />}
+      {search && <SearchField value={search.value} onChange={search.onChange} placeholder={search.placeholder} label={search.label} className="w-full sm:w-64" />}
       {filters.map((f) =>
         f.kind === "chips" ? (
           <ChipGroup key={f.id} label={f.label} options={f.options} value={f.value} onChange={f.onChange} />

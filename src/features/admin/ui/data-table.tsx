@@ -239,6 +239,7 @@ export function DataTable<T>({
                     setPage(1);
                   },
                   placeholder: search.placeholder,
+                  label: "Buscar en " + label.toLowerCase(),
                 }
               : undefined
           }

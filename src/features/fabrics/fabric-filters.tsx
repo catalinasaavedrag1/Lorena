@@ -142,7 +142,12 @@ export function FabricFacetPanel({
       id: "precio",
       title: (
         <span className="flex items-center gap-2">
-          Precio por metro {priceActive && <span className="size-1.5 rounded-full bg-olive-deep" aria-label="(activo)" />}
+          Precio por metro {priceActive && (
+            <>
+              <span className="size-1.5 rounded-full bg-olive-deep" aria-hidden />
+              <span className="sr-only">(activo)</span>
+            </>
+          )}
         </span>
       ),
       content: (

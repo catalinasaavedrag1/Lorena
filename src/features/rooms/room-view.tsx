@@ -45,14 +45,14 @@ export function RoomDetail({ room }: { room: Room }) {
     (db) => {
       const look = roomLook(db, room);
       return {
-      look,
-      visuals: Object.fromEntries(look.lines.map((l) => [l.spot.hotspot.id, l.spot.product ? { ...productVisual(db, l.spot.product, l.spot.variant), ...l.spot.look } : { render: "swatch", ...l.spot.look }])),
-      collection: db.collections.find((c) => c.id === room.collectionId && c.active),
-      others: activeRooms(db)
-        .filter((r) => r.id !== room.id)
-        .sort((a, b) => Number(b.type === room.type) - Number(a.type === room.type) || a.order - b.order)
-        .slice(0, 3)
-        .map((r) => ({ room: r, looks: roomLooks(db, r) })),
+        look,
+        visuals: Object.fromEntries(look.lines.map((l) => [l.spot.hotspot.id, l.spot.product ? { ...productVisual(db, l.spot.product, l.spot.variant), ...l.spot.look } : { render: "swatch", ...l.spot.look }])),
+        collection: db.collections.find((c) => c.id === room.collectionId && c.active),
+        others: activeRooms(db)
+          .filter((r) => r.id !== room.id)
+          .sort((a, b) => Number(b.type === room.type) - Number(a.type === room.type) || a.order - b.order)
+          .slice(0, 3)
+          .map((r) => ({ room: r, looks: roomLooks(db, r) })),
       };
     },
     [room],
@@ -94,7 +94,7 @@ export function RoomDetail({ room }: { room: Room }) {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">
         <figure>
           <RoomHotspotScene room={room} />
-          <figcaption className="mt-3 text-[12.5px] text-ink-soft">Toca o navega con Tab por los puntos para ver cada pieza. Ilustración demostrativa generada con las telas reales del catálogo.</figcaption>
+          <figcaption className="mt-3 text-[12.5px] text-ink-soft">Toca o navega con Tab por los puntos para ver cada pieza. Ilustración demostrativa dibujada con las telas del catálogo.</figcaption>
         </figure>
 
         <section aria-labelledby="look-h" className="lg:self-start">

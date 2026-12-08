@@ -27,7 +27,7 @@ export function RoomsIndex() {
         breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Ambientes" }]}
         eyebrow="Compra por ambiente"
         title="Ambientes para inspirarte"
-        description="Recorre cada espacio, toca sus piezas y lleva el look completo o solo lo que necesitas. Las escenas se dibujan con las telas reales del catálogo."
+        description="Recorre cada espacio, toca sus piezas y lleva el look completo o solo lo que necesitas. Las escenas son ilustraciones dibujadas con las telas del catálogo."
       />
       <nav aria-label="Tipos de ambiente" className="scrollbar-none -mx-4 mb-10 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <ul className="flex gap-2">

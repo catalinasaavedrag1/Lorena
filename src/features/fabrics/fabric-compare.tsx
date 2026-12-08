@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { GitCompareArrows, Plus, X } from "lucide-react";
 import { useState } from "react";
+import type { Fabric } from "@/domain";
 import { FabricSwatchArt } from "@/components/art/product-art";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -19,7 +20,7 @@ import { compareRows } from "./lib";
 export function FabricCompareView() {
   const hydrated = useHydrated();
   const ids = useSession((s) => s.compare.fabrics);
-  const fabrics = useQuery((db) => ids.map((id) => fabricById(db, id)).filter((f) => f !== undefined && f.active), [ids]);
+  const fabrics = useQuery((db) => ids.map((id) => fabricById(db, id)).filter((f): f is Fabric => !!f && f.active), [ids]);
   const rows = useQuery((db) => compareRows(db, fabrics), [fabrics]);
   const [onlyDiff, setOnlyDiff] = useState(false);
 
@@ -103,7 +104,7 @@ export function FabricCompareView() {
                   <Link href={`/telas/${f.slug}`} className="font-serif text-[17px] leading-snug hover:text-olive-deep">
                     {f.name}
                   </Link>
-                  <div className="mt-1.5 flex flex-wrap gap-0.5" aria-label={`${f.variants.length} colores`}>
+                  <div className="mt-1.5 flex flex-wrap gap-0.5" role="img" aria-label={`${f.variants.length} colores`}>
                     {f.variants.slice(0, 8).map((v) => (
                       <span key={v.id} title={v.name} className="size-3.5 rounded-full border border-ink/15" style={{ background: v.hex }} />
                     ))}

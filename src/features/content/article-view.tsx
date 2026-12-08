@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Clock, Ruler } from "lucide-react";
 import { use } from "react";
-import type { Article } from "@/domain";
+import type { Article, Fabric, Product } from "@/domain";
 import { buttonClass } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/misc";
 import { FabricCard } from "@/features/catalog/fabric-card";
@@ -46,8 +46,8 @@ function ArticleDetail({ article: a, section }: { article: Article; section: Sec
     (db) => {
       const cfg = a.configuratorId ? db.configurators.find((c) => c.id === a.configuratorId && c.active) : undefined;
       return {
-        products: a.relatedProductIds.map((id) => productById(db, id)).filter((p) => p !== undefined && p.active),
-        fabrics: a.relatedFabricIds.map((id) => fabricById(db, id)).filter((f) => f !== undefined && f.active),
+        products: a.relatedProductIds.map((id) => productById(db, id)).filter((p): p is Product => !!p && p.active),
+        fabrics: a.relatedFabricIds.map((id) => fabricById(db, id)).filter((f): f is Fabric => !!f && f.active),
         configurator: cfg ? { name: cfg.name, tagline: cfg.tagline, href: configuratorPath(db, cfg.id) } : undefined,
         more: articlesOf(db, section === "guias" ? ["guia"] : ["articulo", "paleta"])
           .filter((x) => x.id !== a.id)

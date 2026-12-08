@@ -93,8 +93,8 @@ export function SamplesView() {
         </li>
       </ul>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-        <section aria-labelledby="sel-h">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
+        <section aria-labelledby="sel-h" className="min-w-0">
           <h2 id="sel-h" className="text-heading">
             Elige telas y colores
           </h2>
@@ -106,7 +106,7 @@ export function SamplesView() {
               <Input id="samples-q" type="search" placeholder="Buscar por tela, código o color" prefixNode={<Search className="size-4" aria-hidden />} value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} />
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <div className="scrollbar-none -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+              <div className="scrollbar-none -mx-4 max-w-[calc(100%+2rem)] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
                 <ul className="flex gap-1.5" aria-label="Filtrar por uso">
                   {APP_FILTERS.map((o) => (
                     <li key={o.value}>

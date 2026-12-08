@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,8 @@ export type ContactValues = z.infer<typeof contactSchema>;
 
 /** Formulario de contacto: valida y SIMULA el envío (no se envía a ningún servicio). */
 export function ContactForm() {
-  const [sent, setSent] = useState<string | null>(null);
+  // n cambia en cada envío para volver a enfocar el aviso aunque el nombre se repita.
+  const [sent, setSent] = useState<{ name: string; n: number } | null>(null);
   const sentRef = useRef<HTMLDivElement>(null);
   const {
     register,
@@ -44,20 +45,23 @@ export function ContactForm() {
 
   const onSubmit = async (values: ContactValues) => {
     await simulateLatency("normal");
-    setSent(values.name.split(" ")[0] ?? values.name);
+    setSent((prev) => ({ name: values.name.split(" ")[0] || values.name, n: (prev?.n ?? 0) + 1 }));
     toast({ title: "Mensaje registrado (demo)", description: "Demo: no se envió a ningún servicio.", tone: "info" });
     reset();
-    requestAnimationFrame(() => {
-      sentRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
-      sentRef.current?.focus({ preventScroll: true });
-    });
   };
+
+  useEffect(() => {
+    if (!sent) return;
+    const el = sentRef.current;
+    el?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    el?.focus({ preventScroll: true });
+  }, [sent]);
 
   return (
     <div>
       <div ref={sentRef} tabIndex={-1} className="focus:outline-none">
         {sent && (
-          <Notice tone="success" title={`Gracias, ${sent}. Registramos tu mensaje.`} className="mb-6">
+          <Notice tone="success" title={`Gracias, ${sent.name}. Registramos tu mensaje.`} className="mb-6">
             Esto es una demostración (demo, no se envió a ningún servicio): el mensaje no salió de tu navegador.
           </Notice>
         )}

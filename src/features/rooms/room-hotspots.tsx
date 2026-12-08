@@ -70,6 +70,7 @@ function Hotspot({ spot, action, index }: { spot: RoomSpot; action: SpotAction; 
         open={open}
         onOpenChange={setOpen}
         align="center"
+        label={`${spot.label}: ${name}`}
         className="w-[min(20rem,calc(100vw-2rem))]"
         trigger={
           <button

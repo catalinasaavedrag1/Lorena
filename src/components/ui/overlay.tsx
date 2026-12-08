@@ -5,12 +5,12 @@ import { DropdownMenu, Popover as P, Tooltip as T } from "radix-ui";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export function Popover({ trigger, children, align = "start", className, open, onOpenChange }: { trigger: ReactNode; children: ReactNode; align?: "start" | "center" | "end"; className?: string; open?: boolean; onOpenChange?: (o: boolean) => void }) {
+export function Popover({ trigger, children, align = "start", className, open, onOpenChange, label }: { trigger: ReactNode; children: ReactNode; align?: "start" | "center" | "end"; className?: string; open?: boolean; onOpenChange?: (o: boolean) => void; /** Nombre accesible del panel. */ label?: string }) {
   return (
     <P.Root open={open} onOpenChange={onOpenChange}>
       <P.Trigger asChild>{trigger}</P.Trigger>
       <P.Portal>
-        <P.Content align={align} sideOffset={6} className={cn("z-50 rounded-md border border-line bg-surface p-3 shadow-lift animate-fade-in focus:outline-none", className)}>
+        <P.Content align={align} sideOffset={6} aria-label={label} className={cn("z-50 rounded-md border border-line bg-surface p-3 shadow-lift animate-fade-in focus:outline-none", className)}>
           {children}
         </P.Content>
       </P.Portal>

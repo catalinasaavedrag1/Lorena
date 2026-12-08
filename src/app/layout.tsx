@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CL" className="h-full antialiased">
+    <html lang="es-CL" className="h-full antialiased" data-scroll-behavior="smooth">
       <head>
         <style dangerouslySetInnerHTML={{ __html: tokensToCss() }} />
       </head>

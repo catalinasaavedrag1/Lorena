@@ -23,6 +23,7 @@ import { FabricQuickActions } from "./fabric-quick-actions";
 import { fabricCatalogBase, priceRange } from "./lib";
 
 type Parsed = ReturnType<typeof fabricFiltersFromParams>;
+type Chip = ActiveChip & { remove: { kind: "categoria" | "precio" | "q" } | { kind: "facet"; key: FabricFacetKey; value: string } };
 
 /** Catálogo maestro de telas con facetas sincronizadas con la URL. */
 export function FabricCatalog() {
@@ -73,7 +74,6 @@ export function FabricCatalog() {
     navigate((f) => ({ values: {}, sort: f.sort, page: 1, categoria: undefined }));
   };
 
-  type Chip = ActiveChip & { remove: { kind: "categoria" | "precio" | "q" } | { kind: "facet"; key: FabricFacetKey; value: string } };
   const chips: Chip[] = [];
   if (category) chips.push({ id: "categoria", label: `Categoría: ${category.name}`, remove: { kind: "categoria" } });
   for (const key of FABRIC_FACET_ORDER) {
@@ -250,7 +250,7 @@ export function FabricCatalog() {
             <Button variant="ghost" onClick={clearAll} disabled={!activeCount}>
               Limpiar
             </Button>
-            <Button block onClick={() => setSheetOpen(false)}>
+            <Button className="min-w-0 flex-1" onClick={() => setSheetOpen(false)}>
               Ver {plural(filtered.length, "tela")}
             </Button>
           </div>

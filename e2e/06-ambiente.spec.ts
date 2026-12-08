@@ -10,7 +10,7 @@ test.describe("Flujo 6 · compra por ambiente", () => {
     for (const href of hrefs) {
       await page.goto(href);
       await ready(page);
-      if ((await page.getByRole("link", { name: "Configurar", exact: true }).count()) && (await page.getByRole("button", { name: /^Agregar al carro: .+/ }).count())) {
+      if ((await page.getByRole("link", { name: "Configurar", exact: true }).count()) && (await page.getByRole("button", { name: /^Agregar al carro\s*: .+/ }).count())) {
         found = true;
         break;
       }

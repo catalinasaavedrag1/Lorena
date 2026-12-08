@@ -186,13 +186,15 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
               <p className="font-medium">Sin resultados para “{deferred.trim()}”</p>
               <p className="mt-1 text-ink-soft">Revisa la ortografía o prueba con un término más general. También puedes:</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {[
-                  ["Ver telas", "/telas"],
-                  ["Confección a medida", "/a-medida"],
-                  ["Cotizar tapicería", "/tapiceria/cotizar"],
-                ].map(([l, h]) => (
+                {(
+                  [
+                    ["Ver telas", "/telas"],
+                    ["Confección a medida", "/a-medida"],
+                    ["Cotizar tapicería", "/tapiceria/cotizar"],
+                  ] as const
+                ).map(([l, h]) => (
                   <li key={h}>
-                    <Link href={h!} onClick={() => (setOpen(false), onNavigate?.())} className="inline-flex rounded-full border border-line px-3 py-1 text-xs hover:border-olive">
+                    <Link href={h} onClick={() => (setOpen(false), onNavigate?.())} className="inline-flex rounded-full border border-line px-3 py-1 text-xs hover:border-olive">
                       {l}
                     </Link>
                   </li>
@@ -236,7 +238,7 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
 
           {hasQuery && results.total > 0 && (
             <div className="border-t border-line px-2 pt-2">
-              <a href={options[options.length - 1]!.href} {...optionProps(options.length - 1)} className={cn("flex items-center justify-between rounded-sm px-2 py-2 text-sm font-medium", active === options.length - 1 && "bg-linen")}>
+              <a href={options.at(-1)?.href ?? "/buscar"} {...optionProps(options.length - 1)} className={cn("flex items-center justify-between rounded-sm px-2 py-2 text-sm font-medium", active === options.length - 1 && "bg-linen")}>
                 Ver los {results.total} resultados
                 <ArrowRight className="size-4" aria-hidden />
               </a>

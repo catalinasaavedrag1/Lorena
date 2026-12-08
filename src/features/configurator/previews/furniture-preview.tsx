@@ -62,8 +62,8 @@ export function FurniturePreview({ values, looks, className }: PreviewProps) {
   if (chair) {
     shapes.push(<rect key="back" x={x0 + W * s * 0.12} y={topY} width={W * s * 0.76} height={seatTop - topY} rx={6} fill={backFill} {...stroke} />);
   } else if (furniture === "chaise-longue") {
-    const half = chaiseSide === "derecha" ? [x0, x0 + W * s * 0.45] : [x1 - W * s * 0.45, x1];
-    shapes.push(<rect key="back" x={half[0]} y={topY} width={half[1]! - half[0]!} height={seatTop - topY + 6} rx={10} fill={backFill} {...stroke} />);
+    const [hx0, hx1] = chaiseSide === "derecha" ? [x0, x0 + W * s * 0.45] : [x1 - W * s * 0.45, x1];
+    shapes.push(<rect key="back" x={hx0} y={topY} width={hx1 - hx0} height={seatTop - topY + 6} rx={10} fill={backFill} {...stroke} />);
   } else {
     shapes.push(<rect key="back" x={bx0} y={topY} width={bx1 - bx0} height={seatTop - topY + 6} rx={12} fill={backFill} {...stroke} />);
     if (backType === "cojines") {

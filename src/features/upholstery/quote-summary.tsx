@@ -55,7 +55,7 @@ export function QuoteAside({
                     </span>
                   )}
                 </span>
-                {itemPrices[i] && <RangeText price={itemPrices[i]!} className="shrink-0 text-[13px] text-ink-soft" />}
+                {itemPrices[i] ? <RangeText price={itemPrices[i] as NonNullable<(typeof itemPrices)[number]>} className="shrink-0 text-[13px] text-ink-soft" /> : null}
               </li>
             );
           })}

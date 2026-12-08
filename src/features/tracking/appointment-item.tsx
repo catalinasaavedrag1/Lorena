@@ -58,7 +58,7 @@ export function AppointmentItem({ appointment, className, compact }: { appointme
           <CalendarClock aria-hidden /> Reagendar
         </Button>
       )}
-      {editable && <RescheduleDialog open={dialog.open} onOpenChange={dialog.setOpen} appointment={appointment} now={now!} />}
+      {editable && now && <RescheduleDialog open={dialog.open} onOpenChange={dialog.setOpen} appointment={appointment} now={now} />}
     </div>
   );
 }

@@ -167,7 +167,7 @@ function MadeToMeasure() {
             <li key={c.id}>
               <Link href={c.href} className="group block">
                 <span className="block aspect-[4/5] overflow-hidden rounded-sm bg-surface">
-                  <ProductArt render={c.render} hex={tones[i % tones.length]!} texture="lino" className="transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <ProductArt render={c.render} hex={tones[i % tones.length] ?? "#D4C1A9"} texture="lino" className="transition-transform duration-700 group-hover:scale-[1.03]" />
                 </span>
                 <span className="mt-3 block font-serif text-lg leading-tight group-hover:text-olive-deep">{c.name}</span>
                 <span className="mt-1 block text-[13px] text-ink-soft">

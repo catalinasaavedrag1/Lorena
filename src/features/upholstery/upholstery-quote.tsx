@@ -467,7 +467,7 @@ export function UpholsteryQuote({ schema, init, onRestart }: { schema: Configura
                 item={item}
                 index={i}
                 total={items.length}
-                price={itemPrices[i]!}
+                price={itemPrices[i] as NonNullable<(typeof itemPrices)[number]>}
                 problem={problems.find((p) => p.key === item.key)}
                 onEdit={(stepId) => openEditor(item.key, stepId)}
                 onDuplicate={() => duplicateItem(item.key)}
@@ -513,7 +513,7 @@ export function UpholsteryQuote({ schema, init, onRestart }: { schema: Configura
                         <span className="mr-1.5 text-ink-faint tabular-nums">{i + 1}.</span>
                         {itemTitle(values)}
                       </h3>
-                      <RangeText price={itemPrices[i]!} className="text-[13px] text-ink-soft" />
+                      <RangeText price={itemPrices[i] as NonNullable<(typeof itemPrices)[number]>} className="text-[13px] text-ink-soft" />
                     </div>
                     <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]">
                       {itemSummary(db, schema, values, itemPrices[i]).map((r) => (

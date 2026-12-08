@@ -9,6 +9,7 @@ import { useDb, useSession } from "@/hooks/use-store";
 import { cn } from "@/lib/cn";
 import { POPULAR_SEARCHES, SEARCH_GROUP_LABELS, search, type SearchHit } from "@/services/search";
 import { clearSearches, forgetSearch, rememberSearch } from "@/services/preferences";
+import { withBasePath } from "@/lib/base-path";
 
 /**
  * Buscador predictivo (combobox accesible). Muestra resultados agrupados,
@@ -153,7 +154,7 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
               <ul className="flex flex-col">
                 {options.map((o, i) => (
                   <li key={o.key} className="group flex items-center">
-                    <a href={o.href} {...optionProps(i)} className={cn("flex flex-1 items-center gap-3 rounded-sm px-2 py-2 text-sm", active === i && "bg-linen")}>
+                    <a href={withBasePath(o.href)} {...optionProps(i)} className={cn("flex flex-1 items-center gap-3 rounded-sm px-2 py-2 text-sm", active === i && "bg-linen")}>
                       {recent.length ? <Clock className="size-4 text-ink-faint" aria-hidden /> : <TrendingUp className="size-4 text-ink-faint" aria-hidden />}
                       {o.label}
                     </a>
@@ -202,7 +203,7 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
               </ul>
               {/* Opción "ver todos" sigue disponible con Enter */}
               <span className="sr-only">
-                <a href={options[0]?.href} {...optionProps(0)}>
+                <a href={withBasePath(options[0]?.href ?? "/buscar")} {...optionProps(0)}>
                   {options[0]?.label}
                 </a>
               </span>
@@ -217,7 +218,7 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
                   index++;
                   const i = index;
                   return (
-                    <a key={h.id} href={h.href} {...optionProps(i)} className={cn("flex items-center gap-3 rounded-sm px-2 py-1.5", active === i && "bg-linen")}>
+                    <a key={h.id} href={withBasePath(h.href)} {...optionProps(i)} className={cn("flex items-center gap-3 rounded-sm px-2 py-1.5", active === i && "bg-linen")}>
                       {h.visual ? (
                         <ItemThumb visual={h.group === "telas" ? { ...h.visual, render: "swatch" } : h.visual} className="size-10 shrink-0 overflow-hidden rounded-sm" />
                       ) : (
@@ -238,7 +239,7 @@ export function SearchBox({ className, autoFocus, onNavigate, size = "md" }: { c
 
           {hasQuery && results.total > 0 && (
             <div className="border-t border-line px-2 pt-2">
-              <a href={options.at(-1)?.href ?? "/buscar"} {...optionProps(options.length - 1)} className={cn("flex items-center justify-between rounded-sm px-2 py-2 text-sm font-medium", active === options.length - 1 && "bg-linen")}>
+              <a href={withBasePath(options.at(-1)?.href ?? "/buscar")} {...optionProps(options.length - 1)} className={cn("flex items-center justify-between rounded-sm px-2 py-2 text-sm font-medium", active === options.length - 1 && "bg-linen")}>
                 Ver los {results.total} resultados
                 <ArrowRight className="size-4" aria-hidden />
               </a>

@@ -23,10 +23,10 @@ test.describe("Flujo 5 · solicitud de muestras", () => {
     await expect(tray.getByText("Sin costo").first()).toBeVisible();
     await tray.getByRole("link", { name: "Solicitar muestras" }).click();
 
-    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page).toHaveURL(/\/checkout\/?$/);
     await fillCheckout(page, { email: "flujo5.demo@example.com", name: "Flujo Cinco" });
     await page.getByRole("button", { name: /Pagar|Solicitar|Confirmar/ }).click();
-    await expect(page).toHaveURL(/\/checkout\/confirmacion\?pedido=/, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/checkout\/confirmacion\/?\?pedido=/, { timeout: 20_000 });
     const number = (await page.getByText(/PED-\d+/).first().textContent())!.match(/PED-\d+/)![0];
 
     await page.goto("/mi-cuenta/muestras");

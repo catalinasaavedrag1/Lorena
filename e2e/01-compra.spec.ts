@@ -27,13 +27,13 @@ test.describe("Flujo 1 · compra tradicional", () => {
     await expect(page.getByRole("link", { name })).toBeVisible();
     await page.getByRole("button", { name: /Continuar al pago/ }).click();
 
-    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page).toHaveURL(/\/checkout\/?$/);
     await page.getByRole("button", { name: /Pagar/ }).click();
     await expect(page.getByText("Revisa los campos marcados en el formulario.")).toBeVisible();
     await fillCheckout(page, { email: "flujo1.demo@example.com", name: "Flujo Uno" });
     await page.getByRole("button", { name: /Pagar/ }).click();
 
-    await expect(page).toHaveURL(/\/checkout\/confirmacion\?pedido=/, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/checkout\/confirmacion\/?\?pedido=/, { timeout: 20_000 });
     const number = (await page.getByText(/PED-\d+/).first().textContent())!.match(/PED-\d+/)![0];
     await expect(page.getByText(/No se realizó ningún cobro real/)).toBeVisible();
 

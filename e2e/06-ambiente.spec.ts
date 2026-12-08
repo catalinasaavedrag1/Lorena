@@ -5,7 +5,7 @@ test.describe("Flujo 6 · compra por ambiente", () => {
     await page.goto("/ambientes");
     await ready(page);
     // Elige un ambiente que tenga piezas para comprar y piezas para personalizar.
-    const hrefs = [...new Set(await page.locator('main a[href^="/ambientes/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))];
+    const hrefs = [...new Set(await page.locator('main a[href*="/ambientes/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))];
     let found = false;
     for (const href of hrefs) {
       await page.goto(href);
@@ -40,6 +40,6 @@ test.describe("Flujo 6 · compra por ambiente", () => {
     await page.getByRole("button", { name: /Continuar al pago/ }).click();
     await fillCheckout(page, { email: "flujo6.demo@example.com", name: "Flujo Seis" });
     await page.getByRole("button", { name: /Pagar/ }).click();
-    await expect(page).toHaveURL(/\/checkout\/confirmacion\?pedido=/, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/checkout\/confirmacion\/?\?pedido=/, { timeout: 20_000 });
   });
 });

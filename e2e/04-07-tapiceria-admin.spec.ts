@@ -67,10 +67,10 @@ test.describe("Flujos 4 y 7 · retapizado de sofá con gestión administrativa",
     await page.getByRole("dialog").getByRole("checkbox", { name: /Acepto el presupuesto/ }).click();
     await page.getByRole("button", { name: "Confirmar aprobación" }).click();
     await page.getByRole("button", { name: /Pagar abono/ }).click();
-    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page).toHaveURL(/\/checkout\/?$/);
     await fillCheckout(page, { email: "flujo4.demo@example.com", name: "Paula Flujo", pickup: true });
     await page.getByRole("button", { name: /Pagar/ }).click();
-    await expect(page).toHaveURL(/\/checkout\/confirmacion\?pedido=/, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/checkout\/confirmacion\/?\?pedido=/, { timeout: 20_000 });
 
     // La orden de trabajo aparece en producción y se avanza una etapa.
     await page.goto(quoteUrl);

@@ -4,12 +4,21 @@ import { expect, test as base, type Page } from "@playwright/test";
  * Cada prueba parte de datos demostrativos limpios (localStorage vacío) y
  * falla si aparecen errores de consola o de hidratación.
  */
+/**
+ * En la exportación estática, lo creado en el navegador (pedidos, cotizaciones…)
+ * no tiene HTML propio: el hosting responde 404 y `RouteFallback` muestra la
+ * vista. El navegador registra ese 404 (y el de la precarga) como error de
+ * recurso, que es esperado; cualquier otro error sigue haciendo fallar la prueba.
+ */
+const STATIC = process.env.E2E_STATIC === "true";
+const expected404 = (text: string) => STATIC && /^Failed to load resource: the server responded with a status of 404/.test(text);
+
 export const test = base.extend<{ consoleErrors: string[] }>({
   consoleErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];
       page.on("console", (m) => {
-        if (m.type() === "error") errors.push(m.text());
+        if (m.type() === "error" && !expected404(m.text())) errors.push(m.text());
       });
       page.on("pageerror", (e) => errors.push(e.message));
       await use(errors);

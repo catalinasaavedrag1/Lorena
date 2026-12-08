@@ -5,7 +5,7 @@ test.describe("Flujo 2 · cortina personalizada", () => {
   test("tipo → medidas → tela → terminaciones → cálculo → carro → pedido en la cuenta", async ({ page }) => {
     await page.goto("/a-medida");
     await ready(page);
-    await page.locator('main a[href="/a-medida/cortinas"]').first().click();
+    await page.locator('main a[href$="/a-medida/cortinas"], main a[href$="/a-medida/cortinas/"]').first().click();
     await expect(page).toHaveURL(/\/a-medida\/cortinas/);
     await ready(page);
 
@@ -31,7 +31,7 @@ test.describe("Flujo 2 · cortina personalizada", () => {
     await fillCheckout(page, { email: "flujo2.demo@example.com", name: "Flujo Dos" });
     await expect(page.getByText(/Pagas hoy/).first()).toBeVisible();
     await page.getByRole("button", { name: /Pagar/ }).click();
-    await expect(page).toHaveURL(/\/checkout\/confirmacion\?pedido=/, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/checkout\/confirmacion\/?\?pedido=/, { timeout: 20_000 });
 
     await page.getByRole("link", { name: "Seguir mi pedido" }).click();
     await expect(page).toHaveURL(/\/mi-cuenta\/pedidos\//);

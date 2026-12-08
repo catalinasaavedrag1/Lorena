@@ -45,13 +45,13 @@ export function AdminDashboard() {
 
 function DashboardSkeleton() {
   return (
-    <div className="space-y-4" aria-busy="true" aria-label="Cargando resumen">
+    <div className="space-y-4" role="status" aria-busy="true" aria-label="Cargando resumen">
       <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3 2xl:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-[92px] animate-pulse rounded-md bg-linen/60" />
         ))}
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="h-72 animate-pulse rounded-md bg-linen/60" />
         <div className="h-72 animate-pulse rounded-md bg-linen/60" />
       </div>
@@ -112,7 +112,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
         />
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Panel title="Ventas por semana" description="Últimas 8 semanas (lunes a domingo).">
           <WeeklySalesChart weeks={data.weekly} today={today} />
         </Panel>
@@ -121,7 +121,7 @@ function DashboardBody({ today, firstName }: { today: string; firstName?: string
         </Panel>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ActionList
           title="Cotizaciones por revisar"
           description="Prioritarias primero; luego las más antiguas."

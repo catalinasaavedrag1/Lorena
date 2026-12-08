@@ -30,8 +30,8 @@ export function addSpotToCart(action: Extract<SpotAction, { kind: "cart" }>) {
 export function SpotActionButton({ action, size = "sm", block }: { action: SpotAction; size?: "sm" | "md"; block?: boolean }) {
   if (action.kind === "cart")
     return (
-      <Button size={size} block={block} onClick={() => addSpotToCart(action)} aria-label={`Agregar ${action.product.name} al carro`}>
-        <ShoppingBag aria-hidden /> Agregar al carro
+      <Button size={size} block={block} onClick={() => addSpotToCart(action)}>
+        <ShoppingBag aria-hidden /> Agregar al carro<span className="sr-only">: {action.product.name}</span>
       </Button>
     );
   return (

@@ -153,7 +153,7 @@ export function B2BLanding() {
           <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {PROCESS.map((p, i) => (
               <li key={p.title} className="border-t border-line-strong pt-4">
-                <p className="font-serif text-2xl text-terracotta tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-serif text-2xl text-terracotta-deep tabular-nums">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-[15px] font-medium text-ink">{p.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">{p.text}</p>
               </li>

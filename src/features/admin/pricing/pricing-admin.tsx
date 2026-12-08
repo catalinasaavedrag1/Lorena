@@ -128,7 +128,7 @@ function RuleSetsEditor({ db }: { db: Db }) {
                   )}
                 >
                   <span className="truncate">{s.name}</span>
-                  {isDirty(s, drafts[s.id]) && <span className="size-1.5 shrink-0 rounded-full bg-terracotta" title="Cambios sin guardar" aria-label="Cambios sin guardar" />}
+                  {isDirty(s, drafts[s.id]) && <span className="size-1.5 shrink-0 rounded-full bg-terracotta" title="Cambios sin guardar" role="img" aria-label="Cambios sin guardar" />}
                 </button>
               </li>
             ))}
@@ -200,7 +200,7 @@ function RuleTable({ set, draft, onChange }: { set: PricingRuleSet; draft?: Reco
                   <td className="px-3 py-1.5 align-top">
                     <label htmlFor={id} className="block text-ink">
                       {r.label}
-                      {changed && <span className="ml-1.5 text-[11px] text-terracotta">(modificado · antes {formatNumber(r.value, 2)})</span>}
+                      {changed && <span className="ml-1.5 text-[11px] text-terracotta-deep">(modificado · antes {formatNumber(r.value, 2)})</span>}
                     </label>
                     {r.help && <span className="block text-[12px] text-ink-faint">{r.help}</span>}
                   </td>

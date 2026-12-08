@@ -17,8 +17,25 @@ import { ProductMedia } from "./product-media";
 
 const BADGE_LABEL: Record<Product["badges"][number], string> = { nuevo: "Nuevo", "mas-vendido": "Más vendido", destacado: "Destacado", temporada: "Temporada", oferta: "Oferta" };
 
-/** Tarjeta de producto del catálogo. */
-export function ProductCard({ product, onQuickView, showCompare, className, sizes = "md" }: { product: Product; onQuickView?: (p: Product) => void; showCompare?: boolean; className?: string; sizes?: "sm" | "md" }) {
+/**
+ * Tarjeta de producto del catálogo. Con `preview` (editor del admin) no enlaza a
+ * la ficha, porque el producto aún puede no existir en la tienda.
+ */
+export function ProductCard({
+  product,
+  onQuickView,
+  showCompare,
+  className,
+  sizes = "md",
+  preview,
+}: {
+  product: Product;
+  onQuickView?: (p: Product) => void;
+  showCompare?: boolean;
+  className?: string;
+  sizes?: "sm" | "md";
+  preview?: boolean;
+}) {
   const colors = useQuery(
     (db) =>
       [...new Map(product.variants.filter((v) => v.colorId).map((v) => [v.colorId!, v])).values()].map((v) => ({
@@ -40,9 +57,13 @@ export function ProductCard({ product, onQuickView, showCompare, className, size
   return (
     <article className={cn("group relative flex flex-col", className)}>
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-linen">
-        <Link href={href} tabIndex={-1} aria-hidden className="block h-full">
-          <ProductMedia product={product} variant={active?.variant} className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
-        </Link>
+        {preview ? (
+          <ProductMedia product={product} variant={active?.variant} className="h-full w-full" />
+        ) : (
+          <Link href={href} tabIndex={-1} aria-hidden className="block h-full">
+            <ProductMedia product={product} variant={active?.variant} className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
+          </Link>
+        )}
         <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
           {product.badges.slice(0, 2).map((b) => (
             <Badge key={b} tone={b === "oferta" ? "accent" : "neutral"} className="bg-surface/90 backdrop-blur">
@@ -87,9 +108,13 @@ export function ProductCard({ product, onQuickView, showCompare, className, size
           </div>
         )}
         <h3 className={cn("leading-snug", sizes === "sm" ? "text-sm" : "text-[15px]")}>
-          <Link href={href} className="after:absolute after:inset-0 after:content-[''] hover:text-olive-deep focus-visible:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-olive">
-            {product.name}
-          </Link>
+          {preview ? (
+            product.name
+          ) : (
+            <Link href={href} className="after:absolute after:inset-0 after:content-[''] hover:text-olive-deep focus-visible:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-olive">
+              {product.name}
+            </Link>
+          )}
         </h3>
         <Price className="mt-1" size="sm" amount={price.amount} prefix={price.prefix} compareAt={price.compareAt} note={price.amount ? undefined : price.note} />
         {availability !== "in_stock" && <p className="mt-1 text-xs text-ink-soft">{AVAILABILITY[availability].label}</p>}

@@ -483,8 +483,8 @@ function ProductPreview({ control, base, id }: { control: Control<ProductFormVal
   })();
   const preview: Product = { ...input, id: id ?? "preview", name: input.name || "Nombre del producto", basePrice: Number(input.basePrice) || 0, createdAt: "", salesCount: 0 };
   return (
-    <div inert aria-label="Vista previa de la tarjeta de producto" className="mx-auto max-w-56">
-      <ProductCard product={preview} sizes="sm" />
+    <div inert role="group" aria-label="Vista previa de la tarjeta de producto" className="mx-auto max-w-56">
+      <ProductCard product={preview} sizes="sm" preview />
     </div>
   );
 }

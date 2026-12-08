@@ -30,7 +30,7 @@ function FacetGroup({ facet, selected, onToggle, defaultOpen }: { facet: Facet; 
       {open && (
         <div id={id} className="pt-3">
           {facet.kind === "swatch" ? (
-            <ul className="grid grid-cols-5 gap-2" role="group" aria-label={facet.label}>
+            <ul className="grid grid-cols-5 gap-2" aria-label={facet.label}>
               {facet.options.map((o) => {
                 const on = selected.includes(o.value);
                 return (
@@ -55,7 +55,7 @@ function FacetGroup({ facet, selected, onToggle, defaultOpen }: { facet: Facet; 
               })}
             </ul>
           ) : (
-            <ul className="space-y-1" role="group" aria-label={facet.label}>
+            <ul className="space-y-1" aria-label={facet.label}>
               {options.map((o) => {
                 const on = selected.includes(o.value);
                 return (

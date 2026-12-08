@@ -113,8 +113,8 @@ export function MultiPicker({ options, value, onChange, label, placeholder = "El
   const full = max != null && value.length >= max;
   return (
     <div className="space-y-1.5">
-      <div className="flex flex-wrap items-center gap-1" aria-label={`${label}: seleccionados`} role="list">
-        {value.length === 0 && <span className="text-[12.5px] text-ink-faint">{emptyText}</span>}
+      {value.length === 0 && <p className="text-[12.5px] text-ink-faint">{emptyText}</p>}
+      <div className={cn("flex flex-wrap items-center gap-1", value.length === 0 && "hidden")} aria-label={`${label}: seleccionados`} role="list">
         {value.map((v) => {
           const o = byValue.get(v);
           return (

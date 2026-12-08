@@ -183,7 +183,7 @@ function BrandColorsForm({ saved }: { saved: Db["settings"]["brandColors"] }) {
             </li>
           ))}
         </ul>
-        <div style={previewVars} className="space-y-2 rounded-md border border-line bg-canvas p-3" aria-label="Vista previa de colores">
+        <div style={previewVars} role="group" className="space-y-2 rounded-md border border-line bg-canvas p-3" aria-label="Vista previa de colores">
           <p className="text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">Vista previa</p>
           <p className="font-serif text-lg text-ink">Lino lavado</p>
           <p className="text-[12.5px] text-ink-soft">Texto secundario sobre el fondo.</p>

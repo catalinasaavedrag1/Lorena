@@ -80,7 +80,7 @@ describe("hotspots de ambientes", () => {
     expect(within(pop).getByText(formatCLP(action.price))).toBeInTheDocument();
     expect(within(pop).getByRole("link", { name: "Ver producto" })).toHaveAttribute("href", spot.href);
 
-    await user.click(within(pop).getByRole("button", { name: `Agregar ${action.product.name} al carro` }));
+    await user.click(within(pop).getByRole("button", { name: `Agregar al carro: ${action.product.name}` }));
     const cart = getSession().cart;
     expect(cart).toHaveLength(1);
     expect(cart[0]).toMatchObject({ kind: "product", productId: action.product.id, variantId: action.variant.id, quantity: 1 });

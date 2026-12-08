@@ -49,8 +49,9 @@ export function PortalNav({ pathname }: { pathname?: string }) {
   }, [pathname]);
   const badge = (label: string) =>
     pending > 0 && (
-      <span className="rounded-full bg-terracotta px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums" aria-label={`${pending} ${label}`}>
+      <span className="rounded-full bg-terracotta px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums">
         {pending}
+        <span className="sr-only"> {label}</span>
       </span>
     );
   return (

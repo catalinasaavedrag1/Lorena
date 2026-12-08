@@ -29,3 +29,5 @@ if (!("ResizeObserver" in window)) {
   };
 }
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
+// jsdom define scrollTo pero solo emite un aviso de "no implementado".
+window.scrollTo = (() => {}) as typeof window.scrollTo;

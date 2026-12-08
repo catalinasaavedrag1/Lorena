@@ -15,13 +15,15 @@ import { useStaff } from "./use-staff";
 function AdminBrand() {
   const brand = useQuery((db) => db.settings.brand);
   return (
-    <Link href="/admin" className="flex items-center gap-2.5 rounded-sm" aria-label={`${brand.name}: inicio del panel`}>
+    <Link href="/admin" className="flex items-center gap-2.5 rounded-sm">
       <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-ink/30 font-serif text-[0.72rem] tracking-wide text-ink">
         {brand.monogram}
       </span>
       <span className="flex min-w-0 flex-col leading-none">
         <span className="truncate font-serif text-[1.05rem] text-ink">{brand.name}</span>
-        <span className="mt-0.5 text-[10.5px] tracking-[0.14em] text-ink-soft uppercase">Administración</span>
+        <span className="mt-0.5 text-[10.5px] tracking-[0.14em] text-ink-soft uppercase">
+          Administración<span className="sr-only">: inicio del panel</span>
+        </span>
       </span>
     </Link>
   );

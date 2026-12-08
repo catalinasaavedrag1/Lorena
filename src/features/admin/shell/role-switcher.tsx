@@ -86,11 +86,14 @@ export function RoleSwitcher() {
       align="end"
       className="w-[min(24rem,calc(100vw-1.5rem))] p-0"
       trigger={
-        <button type="button" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-sm px-1.5 text-left hover:bg-linen" aria-label={`Rol simulado: ${role?.name ?? STAFF_ROLE_LABELS[member.role]}. Cambiar rol`}>
+        <button type="button" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-sm px-1.5 text-left hover:bg-linen">
           <StaffAvatar name={member.name} />
-          <span className="hidden min-w-0 flex-col leading-tight md:flex">
+          {/* En móvil solo se ve el avatar: el nombre y el rol quedan para lectores de pantalla. */}
+          <span className="sr-only min-w-0 flex-col leading-tight md:not-sr-only md:flex">
             <span className="truncate text-[13px] font-medium text-ink">{member.name}</span>
-            <span className="truncate text-[11.5px] text-ink-soft">{role?.name ?? STAFF_ROLE_LABELS[member.role]} (simulado)</span>
+            <span className="truncate text-[11.5px] text-ink-soft">
+              {role?.name ?? STAFF_ROLE_LABELS[member.role]} (simulado)<span className="sr-only">. Cambiar persona o rol</span>
+            </span>
           </span>
           <ChevronDown className="size-3.5 text-ink-soft" aria-hidden />
         </button>

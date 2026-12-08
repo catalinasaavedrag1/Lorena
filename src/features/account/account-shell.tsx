@@ -71,8 +71,9 @@ export function AccountNav({ pathname }: { pathname?: string }) {
                 <Icon className="size-4 shrink-0" aria-hidden />
                 <span className="flex-1">{l.label}</span>
                 {"badge" in l && pending > 0 && (
-                  <span className="rounded-full bg-terracotta px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums" aria-label={`${pending} por responder`}>
+                  <span className="rounded-full bg-terracotta px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums">
                     {pending}
+                    <span className="sr-only"> por responder</span>
                   </span>
                 )}
               </Link>

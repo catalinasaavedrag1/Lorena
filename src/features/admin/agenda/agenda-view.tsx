@@ -63,9 +63,9 @@ function AgendaInner({ today }: { today: string }) {
           type="button"
           onClick={() => setSelected(a.id)}
           className={cn("block w-full cursor-pointer rounded-xs border-l-2 bg-surface px-1.5 py-1 text-left text-[12px] leading-tight shadow-[0_0_0_1px_var(--brand-line)] hover:bg-white", KIND_BORDER[a.kind], a.status === "cancelada" && "line-through opacity-60")}
-          aria-label={`${APPOINTMENT_KIND[a.kind].label}, ${customerName(a.customerId)}, ${a.slot}, ${APPOINTMENT_STATUS[a.status].label}`}
         >
           <span className="font-medium tabular-nums">{a.slot.slice(0, 5)}</span> {compact ? customerName(a.customerId).split(" ")[0] : APPOINTMENT_KIND[a.kind].label}
+          {compact && <span className="sr-only">: {APPOINTMENT_KIND[a.kind].label}, {customerName(a.customerId)}, {APPOINTMENT_STATUS[a.status].label}</span>}
           {!compact && (
             <>
               <span className="block truncate text-ink-soft">{customerName(a.customerId)} · {a.comuna}</span>
@@ -102,14 +102,14 @@ function AgendaInner({ today }: { today: string }) {
           <SelectFilter label="Tipo" options={Object.entries(APPOINTMENT_KIND).map(([value, k]) => ({ value, label: k.label }))} value={kind} onChange={setKind} allLabel="Todos" />
           <SelectFilter label="Estado" options={Object.entries(APPOINTMENT_STATUS).map(([value, s]) => ({ value, label: s.label }))} value={status} onChange={setStatus} allLabel="Todos" />
           <SelectFilter label="Responsable" options={[{ value: "_none", label: "Sin asignar" }, ...db.staff.map((s) => ({ value: s.id, label: s.name }))]} value={assignee} onChange={setAssignee} allLabel="Todos" />
-          <p className="ml-auto flex flex-wrap gap-3 text-[12px] text-ink-soft" aria-label="Leyenda de tipos">
+          <div role="group" className="ml-auto flex flex-wrap gap-3 text-[12px] text-ink-soft" aria-label="Leyenda de tipos">
             {Object.entries(APPOINTMENT_KIND).map(([k, v]) => (
               <span key={k} className="inline-flex items-center gap-1.5">
                 <span className={cn("h-3 w-0.5 border-l-2", KIND_BORDER[k as Appointment["kind"]])} aria-hidden />
                 {v.label}
               </span>
             ))}
-          </p>
+          </div>
         </div>
         <CalendarGrid
           view={view}

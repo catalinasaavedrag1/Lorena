@@ -237,11 +237,13 @@ function Chat({
         )}
       </div>
 
-      <ol ref={logRef} role="log" aria-live="polite" aria-label="Mensajes" className="space-y-8">
-        {shown.map((m, i) => (
-          <MessageItem key={m.id} message={m} previous={shown[i - 1]} />
-        ))}
-      </ol>
+      <div role="log" aria-live="polite" aria-label="Mensajes">
+        <ol ref={logRef} className="space-y-8">
+          {shown.map((m, i) => (
+            <MessageItem key={m.id} message={m} previous={shown[i - 1]} />
+          ))}
+        </ol>
+      </div>
       {pending && (
         <p role="status" className="mt-6 flex items-center gap-2 text-sm text-ink-soft">
           <span className="flex gap-1" aria-hidden>

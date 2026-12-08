@@ -52,7 +52,7 @@ export function FabricList() {
         hideOnMobile: true,
         sortValue: (f) => f.variants.length,
         cell: (f) => (
-          <span className="flex items-center gap-0.5" aria-label={`${f.variants.length} colores: ${f.variants.map((v) => v.name).join(", ")}`}>
+          <span className="flex items-center gap-0.5" role="img" aria-label={`${f.variants.length} colores: ${f.variants.map((v) => v.name).join(", ")}`}>
             {f.variants.slice(0, 7).map((v) => (
               <span key={v.id} className="size-3.5 rounded-full border border-ink/10" style={{ background: v.hex }} title={v.name} aria-hidden />
             ))}

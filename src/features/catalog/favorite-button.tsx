@@ -13,7 +13,7 @@ export function FavoriteButton({ kind, id, name, className, variant = "overlay" 
     <button
       type="button"
       aria-pressed={on}
-      aria-label={on ? `Quitar ${name} de favoritos` : `Guardar ${name} en favoritos`}
+      aria-label={variant === "overlay" ? (on ? `Quitar ${name} de favoritos` : `Guardar ${name} en favoritos`) : undefined}
       title={on ? "Quitar de favoritos" : "Guardar en favoritos"}
       onClick={(e) => {
         e.preventDefault();
@@ -28,7 +28,12 @@ export function FavoriteButton({ kind, id, name, className, variant = "overlay" 
       )}
     >
       <Heart className={cn("size-[17px]", on && "fill-terracotta text-terracotta")} aria-hidden />
-      {variant === "inline" && <span>{on ? "Guardado" : "Favorito"}</span>}
+      {variant === "inline" && (
+        <span>
+          {on ? "Guardado" : "Favorito"}
+          <span className="sr-only">{on ? `: quitar ${name} de favoritos` : `: guardar ${name} en favoritos`}</span>
+        </span>
+      )}
     </button>
   );
 }

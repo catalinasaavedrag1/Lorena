@@ -12,7 +12,7 @@ import { orderProgress } from "@/services/account";
 import { PROJECT_STATUS, companyOverview } from "@/services/b2b";
 import { effectiveStatus } from "@/services/quotes";
 import { AccountPageHeader, Section } from "@/features/account/ui";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 import { QuoteStatusBadge } from "@/features/quotes-client/quote-status-badge";
 import { ProgressBar } from "@/features/tracking/progress-bar";
 import { AccessNotice, useCompanyAccount } from "./portal-shell";

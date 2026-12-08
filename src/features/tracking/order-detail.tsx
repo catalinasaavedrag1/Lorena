@@ -16,7 +16,7 @@ import { buyAgain, canViewOrder, orderAppointments, orderProgress, orderWorkOrde
 import { estimatedDate, orderById, orderTimeline } from "@/services/orders";
 import { AccountPageHeader, DefinitionList, Section } from "@/features/account/ui";
 import { PrintStyles } from "@/features/account/print-styles";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 import { isoDay } from "@/lib/dates";
 import { AppointmentItem } from "./appointment-item";
 import { ProgressBar } from "./progress-bar";

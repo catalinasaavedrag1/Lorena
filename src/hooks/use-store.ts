@@ -19,7 +19,8 @@ export function useHydrated() {
 /** Consulta derivada memorizada sobre la base. */
 export function useQuery<T>(fn: (db: Db) => T, deps: unknown[] = []): T {
   const db = useDb();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Las dependencias son dinámicas a propósito (lista de quien llama).
+  // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
   return useMemo(() => fn(db), [db, ...deps]);
 }
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -17,6 +17,7 @@ import { toast } from "@/components/ui/toast";
 import { REGIONS, comunasOf } from "@/data/geo";
 import { CartLine } from "@/features/cart/cart-line";
 import { OrderSummary } from "@/features/cart/order-summary";
+import { useNow } from "@/hooks/use-now";
 import { useCurrentCustomer, useDb, useHydrated, useSession } from "@/hooks/use-store";
 import { addBusinessDays, isoDay } from "@/lib/dates";
 import { formatCLP, formatDate, formatDays } from "@/lib/format";
@@ -116,7 +117,6 @@ function CheckoutForm() {
   const customer = useCurrentCustomer();
   const { cart, couponCode } = useSession((s) => ({ cart: s.cart, couponCode: s.couponCode }));
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [dates, setDates] = useState<string[]>([]);
   const shippingNeeded = needsShipping(cart);
   const lead = cartLeadTime(cart);
   const defaultAddress = customer?.addresses.find((a) => a.isDefault) ?? customer?.addresses[0];
@@ -147,16 +147,15 @@ function CheckoutForm() {
     reset((prev) => ({ ...prev, name: customer.name, email: customer.email, phone: customer.phone, rut: customer.rut ?? "", addressId: addr?.id }));
   }, [customer, reset]);
 
-  // Fechas disponibles (se calculan en el navegador, no durante el render).
-  useEffect(() => {
-    const start = Math.max(lead.max, values.method === "retiro" ? 1 : 3);
-    setDates(Array.from({ length: 8 }, (_, i) => isoDay(addBusinessDays(new Date(), start + i))));
-  }, [lead.max, values.method]);
+  // Fechas disponibles: dependen de la fecha del navegador (null en el servidor).
+  const now = useNow();
+  const startDay = Math.max(lead.max, values.method === "retiro" ? 1 : 3);
+  const dates = now ? Array.from({ length: 8 }, (_, i) => isoDay(addBusinessDays(now, startDay + i))) : [];
 
   const address = values.addressId ? customer?.addresses.find((a) => a.id === values.addressId) : undefined;
   const region = address?.region ?? values.region;
-  const shipping = useMemo(() => shippingQuote(cart, db.settings, (values.method ?? "despacho") as DeliveryMethod, region), [cart, db.settings, values.method, region]);
-  const totals = useMemo(() => cartTotals(cart, db.settings, { couponCode, shipping: shipping.cost }), [cart, db.settings, couponCode, shipping.cost]);
+  const shipping = shippingQuote(cart, db.settings, (values.method ?? "despacho") as DeliveryMethod, region);
+  const totals = cartTotals(cart, db.settings, { couponCode, shipping: shipping.cost });
   const issues = cartIssues(db, cart);
 
   const onSubmit = handleSubmit(async (v) => {
@@ -164,7 +163,8 @@ function CheckoutForm() {
     let addr: Omit<Address, "id"> | undefined;
     if (v.method === "despacho") {
       if (address) {
-        const { id: _id, ...rest } = address;
+        const { id, ...rest } = address;
+        void id;
         addr = rest;
       } else addr = { label: "Despacho", recipient: v.name, phone: v.phone, street: v.street!, number: v.number!, apartment: v.apartment, region: v.region!, comuna: v.comuna!, notes: v.notes };
     }

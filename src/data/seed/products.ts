@@ -16,7 +16,6 @@ import { seeded } from "@/lib/color";
 import { slugify } from "@/lib/text";
 import { colorId, makeId, sizeId, styleId } from "./attributes";
 import { catId } from "./categories";
-import { fabId } from "./fabrics";
 
 type PDef = {
   name: string;

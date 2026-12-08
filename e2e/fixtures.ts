@@ -31,7 +31,9 @@ export async function fillCheckout(page: Page, opts: { email: string; name?: str
   await page.getByLabel("Correo electrónico").fill(opts.email);
   await page.getByLabel("Teléfono").fill("+56 9 1234 5678");
   if (opts.pickup) {
-    await page.getByText("Retiro en taller").click();
+    // Un abono de cotización no requiere entrega: la opción puede no existir.
+    const pickup = page.getByText("Retiro en taller");
+    if (await pickup.isVisible().catch(() => false)) await pickup.click();
   } else {
     const street = page.getByLabel("Calle");
     if (await street.isVisible()) {

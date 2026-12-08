@@ -13,7 +13,7 @@ import { create } from "zustand";
 import type { Db, DbCollectionKey } from "@/domain";
 import { APP } from "@/config/app";
 import { buildSeedDb } from "@/data/seed";
-import { debounce, readPersisted, removePersisted, writePersisted } from "./persistence";
+import { debounce, flushOnPageHide, readPersisted, removePersisted, writePersisted } from "./persistence";
 
 type Entity<K extends DbCollectionKey> = Db[K][number];
 
@@ -102,6 +102,7 @@ export function hydrateDb() {
   if (!stored) writePersisted(APP.storageKeys.db, APP.dbVersion, db);
   if (!listening && typeof window !== "undefined") {
     listening = true;
+    flushOnPageHide(persist.flushPending);
     window.addEventListener("storage", (event) => {
       if (event.key !== APP.storageKeys.db) return;
       const fresh = readPersisted<Db>(APP.storageKeys.db, APP.dbVersion);

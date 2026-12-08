@@ -8,7 +8,7 @@ import { isoDay } from "@/lib/dates";
 import { appointmentsOf } from "@/services/agenda";
 import { AppointmentItem } from "@/features/tracking/appointment-item";
 import { AccountPageHeader, Section } from "./ui";
-import { useNow } from "./use-now";
+import { useNow } from "@/hooks/use-now";
 
 export function AppointmentsPage() {
   const customer = useCurrentCustomer();

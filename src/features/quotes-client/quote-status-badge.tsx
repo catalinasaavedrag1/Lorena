@@ -4,7 +4,7 @@ import type { Quote } from "@/domain";
 import { Badge } from "@/components/ui/feedback";
 import { QUOTE_STATUS } from "@/data/vocabulary";
 import { effectiveStatus } from "@/services/quotes";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 
 /** Estado de la cotización tal como lo ve el cliente (incluye vencimiento). */
 export function QuoteStatusBadge({ quote, className }: { quote: Quote; className?: string }) {

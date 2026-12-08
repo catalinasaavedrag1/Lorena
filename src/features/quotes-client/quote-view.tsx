@@ -20,7 +20,7 @@ import { canViewQuote, quoteAppointments, quoteWorkOrders } from "@/services/acc
 import { canRespond, cancelQuoteByClient, effectiveStatus, publicEvents, quoteById, requestQuoteChanges } from "@/services/quotes";
 import { AccountPageHeader, Section } from "@/features/account/ui";
 import { PrintStyles } from "@/features/account/print-styles";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 import { AppointmentItem } from "@/features/tracking/appointment-item";
 import { WorkOrderTracker } from "@/features/tracking/work-order-tracker";
 import { ApproveDialog, DepositPanel, InfoResponseForm, QuoteComments, RespondDialog } from "./quote-actions";

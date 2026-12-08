@@ -17,7 +17,7 @@ import { isoDay } from "@/lib/dates";
 import { formatDateLong } from "@/lib/format";
 import { availableDates, canReschedule } from "@/services/account";
 import { rescheduleAppointment } from "@/services/agenda";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 
 const dayLabel = (date: string) => formatDateLong(`${date}T12:00:00`);
 

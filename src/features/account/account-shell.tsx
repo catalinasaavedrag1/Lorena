@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { quoteNeedsAction } from "@/services/account";
 import { signOut } from "@/services/customers";
 import { SignInPanel } from "./sign-in-panel";
-import { useNow } from "./use-now";
+import { useNow } from "@/hooks/use-now";
 
 export const ACCOUNT_LINKS = [
   { href: "/mi-cuenta", label: "Resumen", icon: LayoutDashboard },

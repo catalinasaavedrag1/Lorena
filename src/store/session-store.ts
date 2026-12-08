@@ -6,7 +6,7 @@
 import { create } from "zustand";
 import type { CartItem, ID, StaffRole } from "@/domain";
 import { APP } from "@/config/app";
-import { debounce, readPersisted, removePersisted, writePersisted } from "./persistence";
+import { debounce, flushOnPageHide, readPersisted, removePersisted, writePersisted } from "./persistence";
 
 export interface SessionData {
   customerId?: ID;
@@ -63,6 +63,7 @@ export function hydrateSession() {
   useSessionStore.setState({ ...emptySession(), ...(stored ?? {}), hydrated: true });
   if (!listening && typeof window !== "undefined") {
     listening = true;
+    flushOnPageHide(persist.flushPending);
     window.addEventListener("storage", (event) => {
       if (event.key !== APP.storageKeys.session) return;
       const fresh = readPersisted<SessionData>(APP.storageKeys.session, SESSION_VERSION);

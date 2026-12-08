@@ -13,7 +13,7 @@ import { formatCLP, formatDate, plural } from "@/lib/format";
 import { quoteDisplayTotal, quoteNeedsAction } from "@/services/account";
 import { effectiveStatus, quotesOf } from "@/services/quotes";
 import { AccountPageHeader } from "@/features/account/ui";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 import { QuoteStatusBadge } from "./quote-status-badge";
 
 const CLOSED = new Set(["rechazado", "vencido", "cancelado"]);

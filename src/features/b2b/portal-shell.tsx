@@ -15,7 +15,7 @@ import { COMPANY_STATUS, companyOfCustomer, companyQuotes, demoCompanyAccounts, 
 import { quoteNeedsAction } from "@/services/account";
 import { signOut } from "@/services/customers";
 import { SIMULATED_LOGIN_NOTICE } from "@/features/account/sign-in-panel";
-import { useNow } from "@/features/account/use-now";
+import { useNow } from "@/hooks/use-now";
 
 export const PORTAL_LINKS = [
   { href: "/empresas/portal", label: "Resumen", icon: LayoutDashboard },

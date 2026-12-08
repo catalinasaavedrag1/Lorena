@@ -46,17 +46,39 @@ export function removePersisted(key: string) {
 /** Ejecuta `fn` con retardo, cancelando invocaciones previas pendientes. */
 export function debounce<A extends unknown[]>(fn: (...args: A) => void, ms: number) {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let pendingArgs: A | undefined;
   const run = (...args: A) => {
     if (timer) clearTimeout(timer);
+    pendingArgs = args;
     timer = setTimeout(() => {
       timer = undefined;
+      pendingArgs = undefined;
       fn(...args);
     }, ms);
   };
   run.flush = (...args: A) => {
     if (timer) clearTimeout(timer);
     timer = undefined;
+    pendingArgs = undefined;
     fn(...args);
   };
+  /** Ejecuta de inmediato la escritura pendiente, si la hay. */
+  run.flushPending = () => {
+    if (!timer || !pendingArgs) return;
+    run.flush(...pendingArgs);
+  };
   return run;
+}
+
+/**
+ * Guarda de inmediato las escrituras pendientes cuando la página se oculta o
+ * se descarga (recarga, cierre de pestaña o navegación completa), para no
+ * perder los últimos cambios.
+ */
+export function flushOnPageHide(flush: () => void) {
+  if (typeof window === "undefined") return;
+  window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flush();
+  });
 }

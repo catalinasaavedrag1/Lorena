@@ -14,7 +14,7 @@ import { effectiveStatus } from "@/services/quotes";
 import { AppointmentItem } from "@/features/tracking/appointment-item";
 import { ProgressBar } from "@/features/tracking/progress-bar";
 import { AccountPageHeader, Section, TextLink } from "./ui";
-import { useNow } from "./use-now";
+import { useNow } from "@/hooks/use-now";
 
 function StepRow({ icon, title, description, href, cta, tone = "neutral" }: { icon: ReactNode; title: ReactNode; description?: ReactNode; href: string; cta: string; tone?: "neutral" | "accent" }) {
   return (
